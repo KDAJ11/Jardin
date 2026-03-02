@@ -48,6 +48,9 @@ Recent decisions affecting current work:
 - [01-01]: React pinned to exact "19.2.4" (no caret) — r3f v9 requires react >=19 <19.3; caret risks breaking r3f on patch updates
 - [01-01]: Zustand v5 mandatory pattern is curried create<T>()() — double parens required for TypeScript inference; single-paren form drops types
 - [01-01]: All production dependency versions pinned exactly (no carets) — ensures reproducible builds across team/CI
+- [01-02]: Async IIFE pattern in main.tsx — entire bootstrap is async so getGPUTier() is awaited before createRoot().render(), ensuring zero loading flash on first render
+- [01-02]: Self-hosted GPU benchmarks at public/benchmarks/ — avoids CDN latency; all 16 JSON files copied from node_modules to public/
+- [01-02]: Canvas stacking context: position fixed z-index 0 pointer-events none (canvas) / position relative z-index 1 (HTML overlay) — canonical architecture for all subsequent phases
 - [01-03]: autoRaf: false in ReactLenis is mandatory when r3f is on the page — prevents competing RAF loops causing scroll jitter
 - [01-03]: LenisFrameDriver uses useLenis() no-arg form inside Canvas (not ref forwarding) — simpler API, same result
 - [01-03]: Scroll to Zustand via getState().setScroll() in useLenis callback — zero React re-renders on scroll events
