@@ -22,6 +22,7 @@ import {
   Group,
 } from 'three'
 import { useScrollStore } from '../../store/scroll'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 // sectionPresence — returns 0.0 (section not in view) to 1.0 (fully centred in view).
 // Peaks at the midpoint of the section's scroll range and falls off symmetrically.
@@ -39,6 +40,7 @@ function sectionPresence(progress: number, scrollStart: number, scrollEnd: numbe
 // Slow continuous Y rotation reveals depth and shadow play.
 // ---------------------------------------------------------------------------
 function RestaurantMoment() {
+  const reducedMotion = useReducedMotion()
   const geoA = useMemo(() => new BoxGeometry(3.2, 0.15, 2.0), [])
   const geoB = useMemo(() => new BoxGeometry(2.4, 0.15, 1.6), [])
   const geoC = useMemo(() => new BoxGeometry(1.6, 0.15, 1.2), [])
@@ -52,6 +54,7 @@ function RestaurantMoment() {
   const groupRef = useRef<Group>(null)
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return  // freeze all animation for accessibility
     const t = clock.getElapsedTime()
     const progress = useScrollStore.getState().scrollProgress
     const presence = sectionPresence(progress, 0.2, 0.45)
@@ -77,6 +80,7 @@ function RestaurantMoment() {
 // rings. Ivory dominant. Extremely slow rotation — almost imperceptible drift.
 // ---------------------------------------------------------------------------
 function SpaMoment() {
+  const reducedMotion = useReducedMotion()
   const geoSphere = useMemo(() => new SphereGeometry(0.55, 24, 16), [])
   const geoRingA  = useMemo(() => new TorusGeometry(1.0, 0.025, 8, 48), [])
   const geoRingB  = useMemo(() => new TorusGeometry(1.3, 0.018, 8, 48), [])
@@ -92,6 +96,7 @@ function SpaMoment() {
   const groupRef = useRef<Group>(null)
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return  // freeze all animation for accessibility
     const t = clock.getElapsedTime()
     const progress = useScrollStore.getState().scrollProgress
     const presence = sectionPresence(progress, 0.45, 0.65)
@@ -121,6 +126,7 @@ function SpaMoment() {
 // on two axes — a slowly turning showpiece.
 // ---------------------------------------------------------------------------
 function EventsMoment() {
+  const reducedMotion = useReducedMotion()
   const geoColumn = useMemo(() => new BoxGeometry(0.18, 2.4, 0.18), [])
   // SphereGeometry at 4 widthSegments × 2 heightSegments = octahedron-like facets
   const geoCrown  = useMemo(() => new SphereGeometry(0.45, 4, 2), [])
@@ -139,6 +145,7 @@ function EventsMoment() {
   const groupRef = useRef<Group>(null)
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return  // freeze all animation for accessibility
     const t = clock.getElapsedTime()
     const progress = useScrollStore.getState().scrollProgress
     const presence = sectionPresence(progress, 0.65, 0.82)
@@ -170,6 +177,7 @@ function EventsMoment() {
 // elevation and openness. Stone grey with warm undertone.
 // ---------------------------------------------------------------------------
 function RooftopMoment() {
+  const reducedMotion = useReducedMotion()
   const geoDeck = useMemo(() => new BoxGeometry(4.0, 0.08, 2.5), [])
   const geoFinA = useMemo(() => new BoxGeometry(0.06, 1.4, 0.8), [])
   const geoFinB = useMemo(() => new BoxGeometry(0.06, 0.9, 0.6), [])
@@ -182,6 +190,7 @@ function RooftopMoment() {
   const groupRef = useRef<Group>(null)
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return  // freeze all animation for accessibility
     const t = clock.getElapsedTime()
     const progress = useScrollStore.getState().scrollProgress
     const presence = sectionPresence(progress, 0.82, 1.0)

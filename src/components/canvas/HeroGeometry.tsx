@@ -2,6 +2,7 @@ import { useRef, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { LatheGeometry, MeshStandardMaterial, Vector2, Mesh } from 'three'
 import { useScrollStore } from '../../store/scroll'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 // buildLeafGeometry — constructs a botanical leaf silhouette using LatheGeometry.
 // The 2D profile describes the right-side outline of a leaf: narrow stem tip at
@@ -39,6 +40,8 @@ const LEAF_CONFIGS = [
 ]
 
 export function HeroGeometry() {
+  const reducedMotion = useReducedMotion()
+
   // Single shared LatheGeometry — all 7 leaves reuse the same geometry instance.
   // This keeps draw call geometry tight and disposal straightforward.
   const leafGeo = useMemo(() => buildLeafGeometry(), [])
@@ -63,6 +66,7 @@ export function HeroGeometry() {
   const meshRefs = useRef<(Mesh | null)[]>(Array(7).fill(null))
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return  // freeze all animation for accessibility
     const t = clock.getElapsedTime()
     const scrollProgress = useScrollStore.getState().scrollProgress
 
