@@ -24,8 +24,8 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 
 Phase: 2 of 5 (Scene Skeleton) — IN PROGRESS
 Plan: 3 of 4 in current phase — COMPLETE
-Status: Phase 2 Plan 03 complete — MobileCssScene scroll-aware mobile experience wired into static tier; HERO-04 delivered
-Last activity: 2026-03-02 — Plan 03 complete; MobileCssScene with --mobile-scroll parallax built and committed; build exits 0
+Status: Phase 2 Plan 02 complete — 5 wireframe section boxes + scroll-interpolated SceneLighting with pre-allocated Color objects; HERO-01 delivered
+Last activity: 2026-03-02 — Plan 02 complete; SceneSection + SceneLighting built and committed; build exits 0
 
 Progress: [████▒░░░░░] 25%
 
@@ -41,7 +41,7 @@ Progress: [████▒░░░░░] 25%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 4 complete | 43 min | 11 min |
-| 2. Scene Skeleton | 1 complete | 4 min | 4 min |
+| 2. Scene Skeleton | 2 complete | 7 min | 3.5 min |
 
 **Recent Trend:**
 - Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (17 min incl. checkpoint), 02-01 (4 min)
@@ -79,6 +79,9 @@ Recent decisions affecting current work:
 - [02-01]: Module-scope CURVE constant avoids Three.js object recreation on every render — established pattern for all future Three.js components
 - [02-01]: lookAheadT = min(t + 0.01, 0.99) keeps camera facing forward along path without gimbal flip risk at curve end
 - [02-01]: DebugPath (TubeGeometry gold wireframe), axesHelper, gridHelper are dev scaffolding — all marked TODO Phase 3 for removal
+- [02-02]: LIGHT_LERP=0.04 chosen slightly faster than CameraRig's 0.05 — lights lead the camera so atmosphere is in sync with composition changes
+- [02-02]: SECTION_CONFIGS (in SceneSection.tsx) is single source of truth for both Z positions and lighting data — SceneLighting imports from SceneSection, no duplication
+- [02-02]: Pre-allocate Color objects via useMemo, mutate in useFrame — never new Color() inside useFrame (heap allocation avoidance)
 
 ### Pending Todos
 
@@ -94,5 +97,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 2 Plan 01 complete — CameraRig scroll-driven camera rig built (CatmullRomCurve3, LERP 0.05); DebugPath gold wireframe tube mounted in SceneRoot; TypeScript clean; build exits 0; ready for Phase 2 Plan 02
+Stopped at: Phase 2 Plan 02 complete — SceneSection (5 wireframe section volumes at Z 15/6/-3/-10/-16) and SceneLighting (scroll-interpolated ambient+directional lights, LIGHT_LERP 0.04) built; SceneRoot updated; TypeScript clean; build exits 0; ready for Phase 2 Plan 03
 Resume file: None

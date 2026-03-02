@@ -43,8 +43,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The Three.js renderer memory readout (`renderer.info.memory`) shows no growing geometry or texture count across repeated scroll passes — disposal is confirmed clean
 **Plans**: 4 plans
 Plans:
-- [ ] 02-01-PLAN.md — CameraRig: CatmullRomCurve3 spline + scroll-driven lerp coupling
-- [ ] 02-02-PLAN.md — Scene section containers (5 wireframe boxes) + per-section ambient/directional lighting
+- [x] 02-01-PLAN.md — CameraRig: CatmullRomCurve3 spline + scroll-driven lerp coupling
+- [x] 02-02-PLAN.md — Scene section containers (5 wireframe boxes) + per-section ambient/directional lighting
 - [ ] 02-03-PLAN.md — Mobile CSS scene: scroll-aware 5-panel gradient + parallax typography
 - [ ] 02-04-PLAN.md — Memory guard hook + disposal verification + Phase 2 human checkpoint
 
@@ -91,7 +91,7 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
-| 2. Scene Skeleton | 2/4 | In Progress|  |
+| 2. Scene Skeleton | 3/4 | In Progress|  |
 | 3. 3D Content | 0/TBD | Not started | - |
 | 4. HTML Overlay | 0/TBD | Not started | - |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |
