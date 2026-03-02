@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLenis } from 'lenis/react'
 import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
+import { useMemoryGuard } from '../../hooks/useMemoryGuard'
 import { CameraRig } from './CameraRig'
 import { SceneSections } from './SceneSection'
 import { SceneLighting } from './SceneLighting'
@@ -51,6 +52,13 @@ function DebugPath() {
   )
 }
 
+// MemoryGuard wraps useMemoryGuard so it can be rendered as a Canvas child.
+// Logs renderer.info.memory every 3 seconds — dev only, no-op in production.
+function MemoryGuard() {
+  useMemoryGuard()
+  return null
+}
+
 export function SceneRoot() {
   const tier = useExperienceTier()
   const [contextLost, setContextLost] = useState(false)
@@ -85,10 +93,16 @@ export function SceneRoot() {
       <CameraRig />
       <SceneLighting />
       <SceneSections />
-      {/* TODO Phase 3: remove DebugPath, axesHelper, gridHelper once camera path confirmed */}
+      {/* ───── Development helpers — remove in Phase 3 ─────
+          DebugPath: gold wireframe tube along camera spline
+          axesHelper: X/Y/Z orientation reference
+          gridHelper: ground plane reference
+          MemoryGuard: logs renderer.info.memory every 3s
+          ──────────────────────────────────────────────── */}
       <DebugPath />
       <axesHelper args={[5]} />
       <gridHelper args={[40, 20, '#1c2e1e', '#111811']} />
+      <MemoryGuard />
     </Canvas>
   )
 }
