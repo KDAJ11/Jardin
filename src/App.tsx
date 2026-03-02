@@ -8,21 +8,25 @@ import { SceneRoot } from './components/canvas/SceneRoot'
 import { CustomCursor } from './components/html/CustomCursor'
 import { MobileCssScene } from './components/html/MobileCssScene'
 import { Preloader } from './components/html/Preloader'
+import { SectionOverlay } from './components/html/sections/SectionOverlay'
+import { FloatingCTA } from './components/html/FloatingCTA'
 
-// App — fully wired Phase 1 entry point.
+// App — fully wired Phase 4 entry point.
 //
 // Component tree (full / reduced tier):
 //   <LenisProvider>           ← ReactLenis root, autoRaf: false; provides useLenis() context
 //     <CustomCursor />        ← desktop cursor ring + dot, fixed position, always on top
 //     <Preloader />           ← shown until animation completes (~2.8s), z-index: 10000
+//     <FloatingCTA />         ← position: fixed, z-index: 50, visible at all scroll positions
 //     [canvas wrapper div]    ← position: fixed, z-index: 0, pointer-events: none
 //       <SceneRoot>           ← r3f Canvas, LenisRAFDriver inside, DPR capped 1.5
 //     [HTML overlay div]      ← position: relative, z-index: 1
-//       {/* Phase 2 adds scroll sections here */}
+//       <SectionOverlay />    ← hero + 4 pillar cards + waitlist form (#section-waitlist)
 //
 // Static tier (prefers-reduced-motion or Tier 0 GPU):
 //   <CustomCursor />
 //   <Preloader />
+//   <FloatingCTA />           ← mobile visitors can also join the waitlist
 //   <MobileCssScene />        ← scroll-aware 5-section mobile experience, no canvas
 //   (CssFallback retained for Phase 5 WebGL context loss recovery)
 //
@@ -30,6 +34,11 @@ import { Preloader } from './components/html/Preloader'
 //   showPreloader starts true — Preloader renders above all content at z-index: 10000.
 //   Preloader.onComplete fires at ~2.8s → setShowPreloader(false) → Preloader unmounts.
 //   Content was visible beneath the preloader the whole time — no separate reveal needed.
+//
+// FloatingCTA placement:
+//   Placed as a direct child of LenisProvider, BEFORE the canvas wrapper div,
+//   so it is never nested inside a position: relative container that would confine
+//   its z-index stacking context. z-index: 50 is set in floating.css.
 export default function App() {
   const tier = useExperienceTier()
   const [showPreloader, setShowPreloader] = useState(true)
@@ -42,6 +51,8 @@ export default function App() {
         {showPreloader && (
           <Preloader onComplete={() => setShowPreloader(false)} />
         )}
+        {/* FloatingCTA in static tier — mobile visitors can also join the waitlist */}
+        <FloatingCTA />
         <MobileCssScene />
       </>
     )
@@ -57,6 +68,9 @@ export default function App() {
       {showPreloader && (
         <Preloader onComplete={() => setShowPreloader(false)} />
       )}
+
+      {/* FloatingCTA — position: fixed, z-index: 50, visible at all scroll positions */}
+      <FloatingCTA />
 
       {/* Fixed 3D canvas — behind all HTML content, pointer-events none */}
       <div
@@ -74,34 +88,9 @@ export default function App() {
       </div>
 
       {/* HTML overlay — normal document flow, above canvas (z-index: 1) */}
-      <div style={{ position: 'relative', zIndex: 1, minHeight: '500vh' }}>
-        {/*
-          Phase 2 adds 3D scene sections here.
-          Phase 3 adds HTML overlay sections (hero copy, navigation, etc.).
-          Phase 4 adds waitlist form, countdown timer, copywriting.
-          For Phase 1: placeholder heading + 400vh scroll space confirms Lenis is working.
-        */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '100vh',
-            color: '#f2ede4',
-          }}
-        >
-          <h1
-            style={{
-              fontFamily: '"Cormorant Garamond", serif',
-              fontWeight: 300,
-              fontSize: 'clamp(3.5rem, 8vw, 7rem)',
-              letterSpacing: '0.4em',
-              textTransform: 'uppercase',
-            }}
-          >
-            JARDIN
-          </h1>
-        </div>
+      {/* minHeight: '100vh' — SectionOverlay's five 100vh panels + waitlist drive scroll length */}
+      <div style={{ position: 'relative', zIndex: 1, minHeight: '100vh' }}>
+        <SectionOverlay />
       </div>
     </LenisProvider>
   )
