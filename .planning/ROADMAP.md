@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Scene Skeleton** - Camera spline, lighting, section containers, scroll-to-camera coupling, and mobile CSS scene fallback
 - [x] **Phase 3: 3D Content** - Botanical hero elements, particle system, pillar section 3D moments, and tuned camera transitions (parallel with Phase 4)
 - [x] **Phase 4: HTML Overlay** - Section copy reveals, hover interactions, waitlist form, floating CTA, countdown timer, and submit confirmation (parallel with Phase 3) (completed 2026-03-02)
-- [ ] **Phase 5: Postprocessing + QA** - Bloom/vignette effects, reduced-motion fallback, cross-device profiling, and deployment
+- [x] **Phase 5: Postprocessing + QA** - Bloom/vignette effects, reduced-motion fallback, cross-device profiling, and deployment (completed 2026-03-02)
 
 ## Phase Details
 
@@ -94,9 +94,9 @@ Plans:
   4. The WebGL context survives a `forceContextLoss()` test call without leaving a black screen — the static fallback image renders correctly on context failure
 **Plans**: 3 plans
 Plans:
-- [ ] 05-01-PLAN.md — Install @react-three/postprocessing; PostProcessing component (Bloom + Vignette, full tier only); wire CssFallback to WebGL context loss (PLSH-01)
-- [ ] 05-02-PLAN.md — Confirm prefers-reduced-motion tier routing; useReducedMotion hook; freeze 3D animation ticks in HeroGeometry, HeroParticles, SectionMoments (PLSH-02)
-- [ ] 05-03-PLAN.md — GitHub Pages deployment config (vite base path, gh-pages script, .env.example); cross-device QA human checkpoint (PLSH-01, PLSH-02)
+- [x] 05-01-PLAN.md — Install @react-three/postprocessing; PostProcessing component (Bloom + Vignette, full tier only); wire CssFallback to WebGL context loss (PLSH-01)
+- [x] 05-02-PLAN.md — Confirm prefers-reduced-motion tier routing; useReducedMotion hook; freeze 3D animation ticks in HeroGeometry, HeroParticles, SectionMoments (PLSH-02)
+- [x] 05-03-PLAN.md — GitHub Pages deployment config (vite base path, gh-pages script, .env.example); cross-device QA human checkpoint (PLSH-01, PLSH-02)
 
 ## Progress
 
@@ -109,4 +109,4 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
 | 3. 3D Content | 5/5 | Complete   | 2026-03-02 |
 | 4. HTML Overlay | 4/4 | Complete   | 2026-03-02 |
-| 5. Postprocessing + QA | 2/3 | In Progress|  |
+| 5. Postprocessing + QA | 3/3 | Complete   | 2026-03-02 |

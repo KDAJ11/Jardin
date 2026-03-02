@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T17:17:10Z"
+last_updated: "2026-03-02T17:25:19.449Z"
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 5 — Postprocessing + QA; Phase 4 complete
+**Current focus:** Phase 5 — Postprocessing + QA; ALL PHASES COMPLETE
 
 ## Current Position
 
-Phase: 5 of 5 (Postprocessing + QA) — IN PROGRESS
-Plan: 1 of 3 complete (Plan 02 was already committed before this run; effectively 2 of 3)
-Status: Phase 5 Plan 01 complete — PostProcessing.tsx created with EffectComposer + Bloom + Vignette; SceneRoot accepts onContextLost prop; App.tsx wired CssFallback for WebGL context loss; build exits 0; PLSH-01 satisfied
-Last activity: 2026-03-02 — Phase 5 Plan 01 complete; @react-three/postprocessing@3.0.4 installed; bloom + vignette on full tier; context loss recovery wired
+Phase: 5 of 5 (Postprocessing + QA) — COMPLETE
+Plan: 3 of 3 complete
+Status: Phase 5 Plan 03 complete — GitHub Pages deployment configured (vite base path, gh-pages deploy script, .env.example); build verified with /jardin-lagos/ asset subpaths; PLSH-01 + PLSH-02 satisfied; project deployment-ready
+Last activity: 2026-03-02 — Phase 5 complete; all 5 phases, all 20 plans complete; QA checklist ready for owner; npm run deploy ready to push to gh-pages branch
 
-Progress: [█████████▌] 95%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Progress: [█████████▌] 95%
 | Phase 04-html-overlay P04 | 2 | 2 tasks | 3 files |
 | Phase 05-postprocessing-qa P02 | 3 | 2 tasks | 4 files |
 | Phase 05-postprocessing-qa P01 | 10 | 2 tasks | 4 files |
+| Phase 05-postprocessing-qa P03 | 8 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -129,6 +130,9 @@ Recent decisions affecting current work:
 - [05-01]: postprocessing 6.38.3 selected over plan-specified 6.36.4 — current stable, peer range covers three@0.183.2, no API changes affecting usage
 - [05-01]: App.tsx owns contextLost state; SceneRoot propagates via onContextLost callback prop — Three.js errors prevented on dead canvas; CssFallback renders in same fixed container slot
 - [05-01]: PostProcessing.tsx has no internal tier guard — guard at mount site (SceneRoot) keeps component testable in isolation; EffectComposer is last Canvas child
+- [Phase 05-postprocessing-qa]: base: '/jardin-lagos/' in vite.config.ts prefixes all asset URLs for GitHub Pages subpath; change to '/' for custom domain
+- [Phase 05-postprocessing-qa]: gh-pages@6.3.0 pinned exactly (no caret) per project policy; deploy script: npm run build && gh-pages -d dist
+- [Phase 05-postprocessing-qa]: .env.example documents VITE_FORMSPREE_ID with formspree.io source URL and impact note — required for deployer onboarding
 
 ### Pending Todos
 
@@ -144,5 +148,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 5 Plan 01 complete — PostProcessing installed, mounted in SceneRoot, CssFallback wired in App.tsx; PLSH-01 satisfied; 05-01-SUMMARY.md created
+Stopped at: Phase 5 Plan 03 complete — GitHub Pages deployment configured; vite.config.ts base path set, gh-pages@6.3.0 deploy script, .env.example created; all 5 phases complete; project is deployment-ready
 Resume file: None
