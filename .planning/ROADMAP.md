@@ -62,7 +62,7 @@ Plans:
 - [ ] 03-01-PLAN.md — Cleanup: remove Phase 2 debug helpers from SceneRoot; tune CameraRig LERP_FACTOR to 0.08 and align control points to SECTION_CONFIGS Z positions
 - [ ] 03-02-PLAN.md — HeroGeometry: 7 procedural botanical leaf forms (LatheGeometry) at hero z=15 with per-leaf float animation and scroll-aware scale (HERO-02)
 - [ ] 03-03-PLAN.md — HeroParticles: 500-point ambient dust field at hero zone; GPU tier guard (full only); scroll opacity fade (HERO-03)
-- [ ] 03-04-PLAN.md — SectionMoments: four distinct procedural compositions at restaurant/spa/events/rooftop Z positions — each with different geometry, color, and animation identity (SECT-02)
+- [x] 03-04-PLAN.md — SectionMoments: four distinct procedural compositions at restaurant/spa/events/rooftop Z positions — each with different geometry, color, and animation identity (SECT-02)
 - [ ] 03-05-PLAN.md — Wire-up: mount SectionMoments in SceneRoot; remove Phase 2 wireframe SceneSections; Phase 3 human verification checkpoint (SECT-01)
 
 ### Phase 4: HTML Overlay
@@ -103,6 +103,6 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
-| 3. 3D Content | 1/5 | In Progress|  |
+| 3. 3D Content | 4/5 | In Progress|  |
 | 4. HTML Overlay | 0/4 | Planned | - |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |

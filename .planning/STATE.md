@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:20:46.453Z"
+last_updated: "2026-03-02T16:26:37Z"
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 17
-  completed_plans: 9
+  completed_plans: 13
 ---
 
 # Project State
@@ -18,14 +18,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 3 — 3D Content; Plan 01 complete
+**Current focus:** Phase 3 — 3D Content; Plan 02 complete
 
 ## Current Position
 
 Phase: 3 of 5 (3D Content) — In Progress
-Plan: 1 of 5 in current phase — COMPLETE
-Status: Phase 3 Plan 01 complete — debug helpers removed from SceneRoot; CameraRig LERP_FACTOR raised to 0.08; control points aligned to SECTION_CONFIGS Z positions; build exits 0
-Last activity: 2026-03-02 — Plan 01 complete; SceneRoot cleaned of DebugPath/axesHelper/gridHelper; CameraRig tuned for Phase 3 art direction
+Plan: 2 of 5 in current phase — COMPLETE
+Status: Phase 3 Plan 02 complete — HeroGeometry.tsx created with 7 LatheGeometry leaf forms at hero Z=15; scroll-aware heroPresence scale; mounted in SceneRoot; build exits 0
+Last activity: 2026-03-02 — Plan 02 complete; HeroGeometry mounted in SceneRoot; HERO-02 requirement satisfied
 
 Progress: [█████████░] 56%
 
@@ -49,6 +49,9 @@ Progress: [█████████░] 56%
 - Trend: Stable
 
 *Updated after each plan completion*
+| Phase 03-3d-content P03 | 126 | 2 tasks | 2 files |
+| Phase 03-3d-content P02 | 3 | 2 tasks | 2 files |
+| Phase 03-3d-content P04 | 3 | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -89,6 +92,14 @@ Recent decisions affecting current work:
 - [Phase 03-3d-content]: LERP_FACTOR raised from 0.05 to 0.08 for crisper section transitions against real geometry
 - [Phase 03-3d-content]: CameraRig control point Z values aligned to SECTION_CONFIGS Z positions (18/6/-3/-10/-16) — camera now arrives AT each section at the correct scroll fraction
 - [Phase 03-3d-content]: X drift reduced ±1.5 to ±1 — Phase 2 value too wide for 8-unit section geometry; ±1 retains parallax without camera drifting outside composition frame
+- [Phase 03-3d-content]: 500-point Float32Array BufferGeometry chosen for HeroParticles — negligible GPU cost, depthWrite false for transparency correctness, component split into guard+inner for tier-gated hook safety
+- [Phase 03-3d-content]: Single shared LatheGeometry for all 7 leaves — one geometry object keeps disposal simple; r3f manages mesh instances separately
+- [Phase 03-3d-content]: phiLength=Math.PI (half-rotation) chosen for leaf silhouette — full revolution produces a revolved solid; half gives flat, organic leaf-like plane
+- [Phase 03-3d-content]: heroPresence scale range 0.85-1.0 — leaves subtly shrink on scroll rather than disappearing, preserving smooth up-scroll return
+- [03-04]: sectionPresence(progress, scrollStart, scrollEnd) peaks at scroll midpoint using Math.max(0, 1 - abs(progress-mid)/half) — reusable for any scroll-aware composition
+- [03-04]: EdgesGeometry derived from another geometry must be explicitly disposed in its own useEffect — not included in parent geometry cleanup automatically
+- [03-04]: LineBasicMaterial requires explicit .dispose() call — not automatically cleaned up by r3f's standard material system
+- [03-04]: SectionMoments not mounted in SceneRoot in this plan — deliberate Wave 2 separation; Plans 02/03/04 run in parallel; Plan 05 integrates and removes SceneSections wireframes
 
 ### Pending Todos
 
@@ -104,5 +115,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 3 Plan 01 complete — debug helpers removed from SceneRoot (DebugPath, axesHelper, gridHelper); CameraRig LERP_FACTOR raised to 0.08; control points aligned to SECTION_CONFIGS Z positions (18/6/-3/-10/-16); X drift reduced ±1.5→±1; build exits 0; ready for Plan 02
+Stopped at: Phase 3 Plan 04 complete — SectionMoments.tsx created (218 lines) with RestaurantMoment/SpaMoment/EventsMoment/RooftopMoment sub-components; sectionPresence helper; all geometry/materials disposed; TypeScript clean; not yet mounted in SceneRoot (Plan 05)
 Resume file: None

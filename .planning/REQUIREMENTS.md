@@ -12,14 +12,14 @@
 ### 3D Hero (HERO)
 
 - [x] **HERO-01**: User experiences an interactive 3D environment where camera drifts through a continuous Three.js scene as they scroll
-- [ ] **HERO-02**: User sees botanical 3D elements (floating leaves, organic geometry) referencing the Jardin (garden) name
-- [ ] **HERO-03**: User sees a subtle particle system (floating dust/light) providing depth and atmosphere in the 3D scene
+- [x] **HERO-02**: User sees botanical 3D elements (floating leaves, organic geometry) referencing the Jardin (garden) name
+- [x] **HERO-03**: User sees a subtle particle system (floating dust/light) providing depth and atmosphere in the 3D scene
 - [x] **HERO-04**: User on mobile sees an animated CSS gradient + typography scene that maintains the luxury feel without WebGL
 
 ### Sections (SECT)
 
 - [x] **SECT-01**: User experiences scroll-driven camera transitions where the camera moves through the 3D scene as they navigate between sections
-- [ ] **SECT-02**: User encounters four dedicated pillar sections — Restaurant, Spa, Event Centre, Rooftop — each with its own distinct visual moment
+- [x] **SECT-02**: User encounters four dedicated pillar sections — Restaurant, Spa, Event Centre, Rooftop — each with its own distinct visual moment
 - [ ] **SECT-03**: User sees cinematic text reveals (words, lines, images animate in) as each section enters the viewport via GSAP
 - [ ] **SECT-04**: User experiences hover micro-interactions (subtle scale, glow, or parallax) on pillar cards
 
