@@ -14,7 +14,7 @@
 - [ ] **HERO-01**: User experiences an interactive 3D environment where camera drifts through a continuous Three.js scene as they scroll
 - [ ] **HERO-02**: User sees botanical 3D elements (floating leaves, organic geometry) referencing the Jardin (garden) name
 - [ ] **HERO-03**: User sees a subtle particle system (floating dust/light) providing depth and atmosphere in the 3D scene
-- [ ] **HERO-04**: User on mobile sees an animated CSS gradient + typography scene that maintains the luxury feel without WebGL
+- [x] **HERO-04**: User on mobile sees an animated CSS gradient + typography scene that maintains the luxury feel without WebGL
 
 ### Sections (SECT)
 

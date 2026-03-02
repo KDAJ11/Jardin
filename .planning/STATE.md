@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-02T15:23:14.430Z"
+status: in-progress
+last_updated: "2026-03-02T15:42:00Z"
 progress:
-  total_phases: 1
+  total_phases: 2
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: Phase 1 complete — human verification passed; ready for Phase 2
-Last activity: 2026-03-02 — Plan 04 checkpoint approved; Phase 1 all requirements confirmed
+Phase: 2 of 5 (Scene Skeleton) — IN PROGRESS
+Plan: 3 of 4 in current phase — COMPLETE
+Status: Phase 2 Plan 03 complete — MobileCssScene scroll-aware mobile experience wired into static tier; HERO-04 delivered
+Last activity: 2026-03-02 — Plan 03 complete; MobileCssScene with --mobile-scroll parallax built and committed; build exits 0
 
-Progress: [████░░░░░░] 20%
+Progress: [████▒░░░░░] 25%
 
 ## Performance Metrics
 
@@ -41,9 +41,10 @@ Progress: [████░░░░░░] 20%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 4 complete | 43 min | 11 min |
+| 2. Scene Skeleton | 1 complete | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (17 min incl. checkpoint)
+- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (17 min incl. checkpoint), 02-01 (4 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [01-04]: LenisRAFDriver encapsulated in SceneRoot (not just LenisProvider) — keeps Canvas component self-contained; functionally identical to LenisFrameDriver from Plan 03
 - [01-04]: showPreloader useState(true) in App.tsx — Preloader is pure controlled component, App owns mount/unmount decision
 - [01-04]: try/catch added around getGPUTier in main.tsx — on failure, defaults to tier 0 / static so React tree always mounts
+- [Phase 02-scene-skeleton]: CssFallback import removed from App.tsx (noUnusedLocals: true); CssFallback.tsx retained for Phase 5 WebGL context loss
+- [Phase 02-scene-skeleton]: --mobile-scroll written directly to documentElement (not React state) — zero re-renders on scroll, consistent with Lenis/Zustand pattern
 
 ### Pending Todos
 
@@ -87,5 +90,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 1 complete — Plan 04 checkpoint approved; all 4 requirements (FOUND-01 through FOUND-04, PLSH-03) visually confirmed; ready to begin Phase 2 planning
+Stopped at: Phase 2 Plan 03 complete — MobileCssScene wired into static tier; HERO-04 delivered; scroll-aware mobile experience with --mobile-scroll parallax confirmed via build; ready for Phase 2 Plan 04
 Resume file: None
