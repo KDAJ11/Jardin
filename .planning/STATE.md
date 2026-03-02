@@ -75,6 +75,10 @@ Recent decisions affecting current work:
 - [01-04]: try/catch added around getGPUTier in main.tsx — on failure, defaults to tier 0 / static so React tree always mounts
 - [Phase 02-scene-skeleton]: CssFallback import removed from App.tsx (noUnusedLocals: true); CssFallback.tsx retained for Phase 5 WebGL context loss
 - [Phase 02-scene-skeleton]: --mobile-scroll written directly to documentElement (not React state) — zero re-renders on scroll, consistent with Lenis/Zustand pattern
+- [02-01]: LERP_FACTOR=0.05 chosen for luxurious scroll lag — Phase 3 may raise to 0.08 if transitions feel sluggish against final geometry
+- [02-01]: Module-scope CURVE constant avoids Three.js object recreation on every render — established pattern for all future Three.js components
+- [02-01]: lookAheadT = min(t + 0.01, 0.99) keeps camera facing forward along path without gimbal flip risk at curve end
+- [02-01]: DebugPath (TubeGeometry gold wireframe), axesHelper, gridHelper are dev scaffolding — all marked TODO Phase 3 for removal
 
 ### Pending Todos
 
@@ -90,5 +94,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 2 Plan 03 complete — MobileCssScene wired into static tier; HERO-04 delivered; scroll-aware mobile experience with --mobile-scroll parallax confirmed via build; ready for Phase 2 Plan 04
+Stopped at: Phase 2 Plan 01 complete — CameraRig scroll-driven camera rig built (CatmullRomCurve3, LERP 0.05); DebugPath gold wireframe tube mounted in SceneRoot; TypeScript clean; build exits 0; ready for Phase 2 Plan 02
 Resume file: None
