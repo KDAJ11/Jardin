@@ -63,25 +63,25 @@
 
 | REQ-ID | Phase | Notes |
 |--------|-------|-------|
-| FOUND-01 | — | Preloader |
-| FOUND-02 | — | Cursor |
-| FOUND-03 | — | Scroll |
-| FOUND-04 | — | Mobile fallback |
-| HERO-01 | — | Core 3D scene |
-| HERO-02 | — | Botanical art direction |
-| HERO-03 | — | Particle system |
-| HERO-04 | — | Mobile CSS scene |
-| SECT-01 | — | Scroll-camera coupling |
-| SECT-02 | — | 4 pillar sections |
-| SECT-03 | — | GSAP text reveals |
-| SECT-04 | — | Hover interactions |
-| WAIT-01 | — | Email form |
-| WAIT-02 | — | Floating CTA |
-| WAIT-03 | — | Countdown timer |
-| WAIT-04 | — | Submit success state |
-| PLSH-01 | — | Postprocessing |
-| PLSH-02 | — | Reduced motion |
-| PLSH-03 | — | GPU tier detection |
+| FOUND-01 | Phase 1 | Preloader |
+| FOUND-02 | Phase 1 | Cursor |
+| FOUND-03 | Phase 1 | Scroll |
+| FOUND-04 | Phase 1 | Mobile fallback infrastructure |
+| PLSH-03 | Phase 1 | GPU tier detection — must precede scene content |
+| HERO-01 | Phase 2 | Core 3D scene + scroll-camera coupling |
+| HERO-04 | Phase 2 | Mobile CSS scene (confirmed working before art direction) |
+| HERO-02 | Phase 3 | Botanical art direction |
+| HERO-03 | Phase 3 | Particle system |
+| SECT-01 | Phase 3 | Scroll-camera transitions (tuned to final waypoints) |
+| SECT-02 | Phase 3 | 4 pillar sections with distinct 3D moments |
+| SECT-03 | Phase 4 | GSAP text reveals |
+| SECT-04 | Phase 4 | Hover interactions |
+| WAIT-01 | Phase 4 | Email form + Formspree integration |
+| WAIT-02 | Phase 4 | Floating CTA |
+| WAIT-03 | Phase 4 | Countdown timer |
+| WAIT-04 | Phase 4 | Submit success state |
+| PLSH-01 | Phase 5 | Postprocessing bloom + vignette |
+| PLSH-02 | Phase 5 | Reduced motion fallback |
 
 ---
-*Last updated: 2026-03-02 after initial scoping*
+*Last updated: 2026-03-02 after roadmap creation — all 19 v1 requirements mapped*
