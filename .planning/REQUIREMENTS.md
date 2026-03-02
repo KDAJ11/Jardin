@@ -20,8 +20,8 @@
 
 - [x] **SECT-01**: User experiences scroll-driven camera transitions where the camera moves through the 3D scene as they navigate between sections
 - [x] **SECT-02**: User encounters four dedicated pillar sections — Restaurant, Spa, Event Centre, Rooftop — each with its own distinct visual moment
-- [ ] **SECT-03**: User sees cinematic text reveals (words, lines, images animate in) as each section enters the viewport via GSAP
-- [ ] **SECT-04**: User experiences hover micro-interactions (subtle scale, glow, or parallax) on pillar cards
+- [x] **SECT-03**: User sees cinematic text reveals (words, lines, images animate in) as each section enters the viewport via GSAP
+- [x] **SECT-04**: User experiences hover micro-interactions (subtle scale, glow, or parallax) on pillar cards
 
 ### Waitlist (WAIT)
 

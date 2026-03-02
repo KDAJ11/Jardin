@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:44:03.683Z"
+last_updated: "2026-03-02T16:43:42.000Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 17
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 ## Current Position
 
 Phase: 4 of 5 (HTML Overlay) — In Progress
-Plan: 3 of 4 in current phase — Plan 03 COMPLETE
-Status: Phase 4 Plan 03 complete — FloatingCTA (z-index 50, 3s entrance) and CountdownTimer (WAT +01:00, 60s tick) built; floating.css with all token-only styles; build exits 0
-Last activity: 2026-03-02 — Plan 03 complete; FloatingCTA and CountdownTimer ready; Plan 04 (App.tsx wiring) is next
+Plan: 4 of 4 in current phase — Plans 01/02/03 COMPLETE; Plan 04 (App.tsx wiring) is next
+Status: Phase 4 Plan 01 complete — SectionOverlay, HeroOverlay, PillarCard components; sections.css with IntersectionObserver+GSAP reveals and hover micro-interactions; build exits 0
+Last activity: 2026-03-02 — Plan 01 complete; all section content components ready; gsap@3.12.7 installed; Plan 04 (App.tsx wiring) is next
 
-Progress: [██████████] 88%
+Progress: [██████████] 94%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [██████████] 88%
 | Phase 03-3d-content P05 | 1 | 2 tasks | 2 files |
 | Phase 04-html-overlay P03 | 3 | 2 tasks | 4 files |
 | Phase 04-html-overlay P02 | 2 | 2 tasks | 3 files |
+| Phase 04-html-overlay P01 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -111,6 +112,10 @@ Recent decisions affecting current work:
 - [Phase 04-html-overlay]: Plain fetch chosen over @formspree/react SDK — zero extra dependency, same API surface
 - [Phase 04-html-overlay]: WaitlistForm: VITE_FORMSPREE_ID warns in dev if unset, enters error state — does NOT crash so UI is testable without Formspree configured
 - [Phase 04-html-overlay]: WaitlistForm success state replaces entire form section — animated SVG ring+checkmark, no toast/alert
+- [04-01]: IntersectionObserver used over GSAP ScrollTrigger — Lenis virtualises scroll position; IntersectionObserver uses real DOM visibility, correct trigger for Lenis-driven pages
+- [04-01]: gsap@3.12.7 exact pin (no caret) — consistent with all other production deps in this project
+- [04-01]: Hero panel has no reveal animation — above the fold, must be visible immediately on load
+- [04-01]: hasRevealed.current ref ensures one-shot reveal — no re-animation on scroll-back
 
 ### Pending Todos
 
@@ -126,5 +131,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 4 Plan 03 complete — FloatingCTA and CountdownTimer built; floating.css created; WAIT-02 and WAIT-03 requirements satisfied; build exits 0; ready for Phase 4 Plan 04 (App.tsx wiring)
+Stopped at: Phase 4 Plan 01 complete — SectionOverlay + HeroOverlay + PillarCard components built; sections.css with GSAP IntersectionObserver reveals and hover micro-interactions; gsap@3.12.7 installed; build exits 0; all Phase 4 plans 01-03 complete; ready for Plan 04 (App.tsx wiring)
 Resume file: None
