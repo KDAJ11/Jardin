@@ -63,11 +63,11 @@
 
 | REQ-ID | Phase | Notes |
 |--------|-------|-------|
-| FOUND-01 | Phase 1 | Preloader |
-| FOUND-02 | Phase 1 | Cursor |
-| FOUND-03 | Phase 1 | Scroll |
-| FOUND-04 | Phase 1 | Mobile fallback infrastructure |
-| PLSH-03 | Phase 1 | GPU tier detection — must precede scene content |
+| FOUND-01 | Phase 1 | Preloader — infrastructure ready in 01-01; implementation in 01-02 |
+| FOUND-02 | Phase 1 | Cursor — CSS authored in 01-01 (globals.css); component in 01-02 |
+| FOUND-03 | Phase 1 | Scroll — Lenis package installed in 01-01; integration in 01-02 |
+| FOUND-04 | Phase 1 | Mobile fallback — CSS keyframes in 01-01 (globals.css); component in 01-02 |
+| PLSH-03 | Phase 1 | GPU detection — useExperienceStore ready in 01-01; GPU detection wired in 01-02 |
 | HERO-01 | Phase 2 | Core 3D scene + scroll-camera coupling |
 | HERO-04 | Phase 2 | Mobile CSS scene (confirmed working before art direction) |
 | HERO-02 | Phase 3 | Botanical art direction |
@@ -84,4 +84,4 @@
 | PLSH-02 | Phase 5 | Reduced motion fallback |
 
 ---
-*Last updated: 2026-03-02 after roadmap creation — all 19 v1 requirements mapped*
+*Last updated: 2026-03-02 after 01-01 completion — scaffold, tokens, and store infrastructure in place*

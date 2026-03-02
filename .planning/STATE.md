@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-02 — Roadmap created; 5-phase structure derived from 19 v1 requirements
+Plan: 1 of 4 in current phase
+Status: In progress
+Last activity: 2026-03-02 — Plan 01 complete: project scaffold, packages, tokens, stores
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 5%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 7 min
+- Total execution time: 0.12 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1. Foundation | 1 | 7 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: —
+- Last 5 plans: 01-01 (7 min)
 - Trend: —
 
 *Updated after each plan completion*
@@ -45,6 +45,9 @@ Recent decisions affecting current work:
 - [Roadmap]: GPU tier detection (PLSH-03) placed in Phase 1, not Phase 5 — must be in place before any scene content renders
 - [Roadmap]: Phases 3 and 4 are parallel — HTML overlay has no WebGL dependency and can be built concurrently with 3D content
 - [Roadmap]: Asset pipeline (DRACO + KTX2 compression) scoped to Phase 2 — established during scene skeleton before any art-directed 3D assets are committed
+- [01-01]: React pinned to exact "19.2.4" (no caret) — r3f v9 requires react >=19 <19.3; caret risks breaking r3f on patch updates
+- [01-01]: Zustand v5 mandatory pattern is curried create<T>()() — double parens required for TypeScript inference; single-paren form drops types
+- [01-01]: All production dependency versions pinned exactly (no carets) — ensures reproducible builds across team/CI
 
 ### Pending Todos
 
@@ -60,5 +63,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Roadmap created; ready to begin Phase 1 planning via /gsd:plan-phase 1
+Stopped at: Completed 01-foundation/01-01-PLAN.md — scaffold, packages, tokens, Zustand stores
 Resume file: None
