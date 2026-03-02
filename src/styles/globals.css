@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './floating.css';
 @import './waitlist.css';
+@import './sections.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
