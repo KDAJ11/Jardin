@@ -57,7 +57,13 @@ Plans:
   2. A particle system (floating dust or light points) is visible in the hero and adds atmospheric depth — it is subtle enough to feel ambient rather than decorative
   3. Scrolling through the page moves the camera through four distinct 3D moments — Restaurant, Spa, Event Centre, Rooftop — each with a different color, light, or texture identity that makes the section feel its own
   4. Camera transitions between sections feel continuous and cinematic — there are no jarring cuts or visible position snaps between waypoints
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 03-01-PLAN.md — Cleanup: remove Phase 2 debug helpers from SceneRoot; tune CameraRig LERP_FACTOR to 0.08 and align control points to SECTION_CONFIGS Z positions
+- [ ] 03-02-PLAN.md — HeroGeometry: 7 procedural botanical leaf forms (LatheGeometry) at hero z=15 with per-leaf float animation and scroll-aware scale (HERO-02)
+- [ ] 03-03-PLAN.md — HeroParticles: 500-point ambient dust field at hero zone; GPU tier guard (full only); scroll opacity fade (HERO-03)
+- [ ] 03-04-PLAN.md — SectionMoments: four distinct procedural compositions at restaurant/spa/events/rooftop Z positions — each with different geometry, color, and animation identity (SECT-02)
+- [ ] 03-05-PLAN.md — Wire-up: mount SectionMoments in SceneRoot; remove Phase 2 wireframe SceneSections; Phase 3 human verification checkpoint (SECT-01)
 
 ### Phase 4: HTML Overlay
 **Goal**: The page has all its content — every section has copy, the waitlist capture is live and tested, the countdown is running, and the floating CTA is visible throughout the scroll journey
@@ -70,7 +76,12 @@ Plans:
   4. A floating "Join the List" button is visible at every scroll position throughout the page without obscuring critical content
   5. A countdown timer showing days, hours, and minutes to June 1, 2026 is visible and decrementing correctly in West Africa Time
   6. After a successful form submission, the visitor sees a confirmation animation that feels intentional — not a generic browser alert or a plain success message
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 04-01-PLAN.md — Section HTML overlay: GSAP scroll reveals + hover micro-interactions (SECT-03, SECT-04)
+- [ ] 04-02-PLAN.md — Waitlist form: Formspree submission + success animation (WAIT-01, WAIT-04)
+- [ ] 04-03-PLAN.md — FloatingCTA + CountdownTimer components (WAIT-02, WAIT-03)
+- [ ] 04-04-PLAN.md — App.tsx wiring + human verification checkpoint (all requirements)
 
 ### Phase 5: Postprocessing + QA
 **Goal**: The experience is cinematic and production-ready — bloom and vignette elevate the 3D scene, accessibility requirements are met, the site loads within budget on Lagos 4G, and every critical device class is confirmed working before launch
@@ -92,6 +103,6 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
-| 3. 3D Content | 0/TBD | Not started | - |
-| 4. HTML Overlay | 0/TBD | Not started | - |
+| 3. 3D Content | 1/5 | In Progress|  |
+| 4. HTML Overlay | 0/4 | Planned | - |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |

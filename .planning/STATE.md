@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:02:32.421Z"
+last_updated: "2026-03-02T16:20:46.453Z"
 progress:
-  total_phases: 2
+  total_phases: 4
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 17
+  completed_plans: 9
 ---
 
 # Project State
@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 2 — Scene Skeleton COMPLETE; ready for Phase 3
+**Current focus:** Phase 3 — 3D Content; Plan 01 complete
 
 ## Current Position
 
-Phase: 2 of 5 (Scene Skeleton) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: Phase 2 complete — useMemoryGuard dev hook wired; DebugPath TubeGeometry disposal confirmed; all 4 Phase 2 success criteria met
-Last activity: 2026-03-02 — Plan 04 complete; useMemoryGuard.ts created; SceneRoot updated with MemoryGuard; build exits 0
+Phase: 3 of 5 (3D Content) — In Progress
+Plan: 1 of 5 in current phase — COMPLETE
+Status: Phase 3 Plan 01 complete — debug helpers removed from SceneRoot; CameraRig LERP_FACTOR raised to 0.08; control points aligned to SECTION_CONFIGS Z positions; build exits 0
+Last activity: 2026-03-02 — Plan 01 complete; SceneRoot cleaned of DebugPath/axesHelper/gridHelper; CameraRig tuned for Phase 3 art direction
 
-Progress: [████████░░] 50%
+Progress: [█████████░] 56%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8 (Phase 2 complete)
-- Average duration: 7.6 min
-- Total execution time: 0.61 hours
+- Total plans completed: 9 (Phase 3 Plan 01)
+- Average duration: 7.0 min
+- Total execution time: 0.64 hours
 
 **By Phase:**
 
@@ -42,9 +42,10 @@ Progress: [████████░░] 50%
 |-------|-------|-------|----------|
 | 1. Foundation | 4 complete | 43 min | 11 min |
 | 2. Scene Skeleton | 4 complete | 25 min | 6.3 min |
+| 3. 3D Content | 1 complete | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (17 min incl. checkpoint), 02-01 (4 min), 02-02 (3 min), 02-03 (12 min), 02-04 (6 min)
+- Last 5 plans: 02-02 (3 min), 02-03 (12 min), 02-04 (6 min), 03-01 (2 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [02-04]: import.meta.env.DEV guard inside useFrame (not wrapping hook call) — hook API stays unconditional, dev check is internal
 - [02-04]: lastGeometries.current initialised to -1 as sentinel — skips first-interval false-positive growth check on initial mount
 - [02-04]: DebugPath disposal confirmed from 02-01 — useMemo geometry + paired useEffect cleanup pattern established for all Phase 3 geometry
+- [Phase 03-3d-content]: LERP_FACTOR raised from 0.05 to 0.08 for crisper section transitions against real geometry
+- [Phase 03-3d-content]: CameraRig control point Z values aligned to SECTION_CONFIGS Z positions (18/6/-3/-10/-16) — camera now arrives AT each section at the correct scroll fraction
+- [Phase 03-3d-content]: X drift reduced ±1.5 to ±1 — Phase 2 value too wide for 8-unit section geometry; ±1 retains parallax without camera drifting outside composition frame
 
 ### Pending Todos
 
@@ -100,5 +104,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 2 Plan 04 complete — useMemoryGuard.ts created (46 lines, dev-only renderer.info.memory logger); MemoryGuard Canvas component added to SceneRoot; DebugPath TubeGeometry disposal confirmed; all 4 Phase 2 success criteria met; Phase 2 Scene Skeleton COMPLETE; build exits 0; ready for Phase 3
+Stopped at: Phase 3 Plan 01 complete — debug helpers removed from SceneRoot (DebugPath, axesHelper, gridHelper); CameraRig LERP_FACTOR raised to 0.08; control points aligned to SECTION_CONFIGS Z positions (18/6/-3/-10/-16); X drift reduced ±1.5→±1; build exits 0; ready for Plan 02
 Resume file: None
