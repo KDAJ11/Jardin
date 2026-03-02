@@ -1,0 +1,19 @@
+@layer base {
+  :root {
+    /* Brand Colors */
+    --color-void:   #0a0d0a;
+    --color-deep:   #111811;
+    --color-forest: #1c2e1e;
+    --color-sage:   #3d5c41;
+    --color-gold:   #c9a96e;
+    --color-ivory:  #f2ede4;
+    --color-stone:  #9e9b94;
+
+    /* Type Scale — fluid via clamp() */
+    --type-display:  clamp(3.5rem, 8vw, 7rem);
+    --type-title:    clamp(2rem, 4vw, 3.5rem);
+    --type-heading:  clamp(1.25rem, 2vw, 1.75rem);
+    --type-body:     clamp(0.9rem, 1.2vw, 1rem);
+    --type-label:    0.75rem;
+  }
+}
