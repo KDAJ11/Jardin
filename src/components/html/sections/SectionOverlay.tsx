@@ -1,4 +1,5 @@
-// SectionOverlay — renders all five section HTML panels in scroll order.
+// SectionOverlay — renders all five section HTML panels in scroll order,
+// followed by the waitlist form section.
 // Each panel occupies min-height: 100vh in the normal document flow,
 // sitting above the fixed 3D canvas on z-index: 1 (inherited from App.tsx wrapper).
 //
@@ -7,6 +8,7 @@
 
 import { HeroOverlay } from './HeroOverlay'
 import { PillarCard } from './PillarCard'
+import { WaitlistForm } from '../WaitlistForm'
 
 const PILLAR_SECTIONS = [
   {
@@ -43,6 +45,10 @@ export function SectionOverlay() {
       {PILLAR_SECTIONS.map((section) => (
         <PillarCard key={section.id} {...section} />
       ))}
+      {/* Waitlist section — id is the scroll target for FloatingCTA */}
+      <section id="section-waitlist">
+        <WaitlistForm />
+      </section>
     </>
   )
 }
