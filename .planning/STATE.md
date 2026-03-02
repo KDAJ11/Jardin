@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T17:07:25.357Z"
+last_updated: "2026-03-02T17:17:10Z"
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 20
-  completed_plans: 18
+  completed_plans: 19
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 4 — HTML Overlay; Phase 3 complete
+**Current focus:** Phase 5 — Postprocessing + QA; Phase 4 complete
 
 ## Current Position
 
-Phase: 4 of 4 (HTML Overlay) — COMPLETE
-Plan: 4 of 4 in current phase — ALL PLANS COMPLETE
-Status: Phase 4 Plan 04 complete — all Phase 4 components wired into App.tsx; SectionOverlay + FloatingCTA + WaitlistForm (#section-waitlist) + CountdownTimer all live; both full-tier and static-tier paths include the conversion flow; build exits 0
-Last activity: 2026-03-02 — Phase 4 complete; all six Phase 4 success criteria (SECT-03, SECT-04, WAIT-01, WAIT-02, WAIT-03, WAIT-04) implemented and observable in the running app
+Phase: 5 of 5 (Postprocessing + QA) — IN PROGRESS
+Plan: 1 of 3 complete (Plan 02 was already committed before this run; effectively 2 of 3)
+Status: Phase 5 Plan 01 complete — PostProcessing.tsx created with EffectComposer + Bloom + Vignette; SceneRoot accepts onContextLost prop; App.tsx wired CssFallback for WebGL context loss; build exits 0; PLSH-01 satisfied
+Last activity: 2026-03-02 — Phase 5 Plan 01 complete; @react-three/postprocessing@3.0.4 installed; bloom + vignette on full tier; context loss recovery wired
 
-Progress: [██████████] 100%
+Progress: [█████████▌] 95%
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [██████████] 100%
 | Phase 04-html-overlay P01 | 3 | 2 tasks | 4 files |
 | Phase 04-html-overlay P04 | 2 | 2 tasks | 3 files |
 | Phase 05-postprocessing-qa P02 | 3 | 2 tasks | 4 files |
+| Phase 05-postprocessing-qa P01 | 10 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -124,6 +125,10 @@ Recent decisions affecting current work:
 - [Phase 05-02]: main.tsx prefersReduced routing already correct — no modification needed
 - [Phase 05-02]: reducedMotion guard is early return inside useFrame callback not around hook call — hooks-rules compliant
 - [Phase 05-02]: Meshes remain mounted and visible under reduced motion — all content stays accessible, only animation ticks frozen
+- [05-01]: @react-three/postprocessing 3.0.4 selected over plan-specified 2.21.0 — 2.21.0 does not exist on npm; 3.0.4 compatible with r3f@9 + three@0.183; identical API surface
+- [05-01]: postprocessing 6.38.3 selected over plan-specified 6.36.4 — current stable, peer range covers three@0.183.2, no API changes affecting usage
+- [05-01]: App.tsx owns contextLost state; SceneRoot propagates via onContextLost callback prop — Three.js errors prevented on dead canvas; CssFallback renders in same fixed container slot
+- [05-01]: PostProcessing.tsx has no internal tier guard — guard at mount site (SceneRoot) keeps component testable in isolation; EffectComposer is last Canvas child
 
 ### Pending Todos
 
@@ -139,5 +144,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 4 Plan 04 complete — all Phase 4 components wired into App.tsx; Phase 4 COMPLETE — all four plans done; SECT-03, SECT-04, WAIT-01, WAIT-02, WAIT-03, WAIT-04 all satisfied
+Stopped at: Phase 5 Plan 01 complete — PostProcessing installed, mounted in SceneRoot, CssFallback wired in App.tsx; PLSH-01 satisfied; 05-01-SUMMARY.md created
 Resume file: None

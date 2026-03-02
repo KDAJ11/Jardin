@@ -109,4 +109,4 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
 | 3. 3D Content | 5/5 | Complete   | 2026-03-02 |
 | 4. HTML Overlay | 4/4 | Complete   | 2026-03-02 |
-| 5. Postprocessing + QA | 1/3 | In Progress|  |
+| 5. Postprocessing + QA | 2/3 | In Progress|  |

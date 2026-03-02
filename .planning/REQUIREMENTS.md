@@ -32,7 +32,7 @@
 
 ### Polish (PLSH)
 
-- [ ] **PLSH-01**: User experiences post-processing effects (bloom, vignette) that elevate the 3D scene to a cinematic quality
+- [x] **PLSH-01**: User experiences post-processing effects (bloom, vignette) that elevate the 3D scene to a cinematic quality
 - [x] **PLSH-02**: User with `prefers-reduced-motion` enabled sees a static, non-animated fallback experience
 - [x] **PLSH-03**: GPU tier is detected on load and experience is automatically degraded for low-end hardware
 
