@@ -1,7 +1,6 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useLenis } from 'lenis/react'
-import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
 import { useMemoryGuard } from '../../hooks/useMemoryGuard'
 import { CameraRig } from './CameraRig'
@@ -24,32 +23,6 @@ function LenisRAFDriver() {
     if (lenis) lenis.raf(performance.now())
   })
   return null
-}
-
-// TODO Phase 3: remove DebugPath, axesHelper, gridHelper once camera path confirmed
-// DebugPath renders the exact camera spline as a gold wireframe tube so the path
-// is visible during development. Disposed on unmount to avoid GPU memory leaks.
-function DebugPath() {
-  const tubeGeometry = useMemo(() => {
-    const curve = new CatmullRomCurve3([
-      new Vector3(0,    2,   18),
-      new Vector3(-1.5, 3,    9),
-      new Vector3(0,    4,    0),
-      new Vector3(1.5,  3,   -9),
-      new Vector3(0,    1,  -18),
-    ], false, 'catmullrom', 0.5)
-    return new TubeGeometry(curve, 100, 0.05, 8, false)
-  }, [])
-
-  useEffect(() => {
-    return () => { tubeGeometry.dispose() }
-  }, [tubeGeometry])
-
-  return (
-    <mesh geometry={tubeGeometry}>
-      <meshBasicMaterial color="#c9a96e" wireframe />
-    </mesh>
-  )
 }
 
 // MemoryGuard wraps useMemoryGuard so it can be rendered as a Canvas child.
@@ -93,15 +66,6 @@ export function SceneRoot() {
       <CameraRig />
       <SceneLighting />
       <SceneSections />
-      {/* ───── Development helpers — remove in Phase 3 ─────
-          DebugPath: gold wireframe tube along camera spline
-          axesHelper: X/Y/Z orientation reference
-          gridHelper: ground plane reference
-          MemoryGuard: logs renderer.info.memory every 3s
-          ──────────────────────────────────────────────── */}
-      <DebugPath />
-      <axesHelper args={[5]} />
-      <gridHelper args={[40, 20, '#1c2e1e', '#111811']} />
       <MemoryGuard />
     </Canvas>
   )
