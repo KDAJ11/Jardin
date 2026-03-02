@@ -1,6 +1,25 @@
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { useCallback, useState } from 'react'
+import { useLenis } from 'lenis/react'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
+
+// LenisRAFDriver — bridges the Lenis scroll engine with r3f's requestAnimationFrame loop.
+// Must render inside <Canvas> because useFrame is only available to Canvas descendants.
+// Calls lenis.raf(performance.now()) on every r3f tick — keeps Lenis in sync with 3D rendering.
+// useLenis() with no arguments returns the lenis instance without subscribing to scroll events.
+//
+// Why this is here (not just in LenisProvider.tsx):
+//   LenisFrameDriver in LenisProvider.tsx provides the same functionality when used standalone.
+//   SceneRoot encapsulating its own LenisRAFDriver keeps the Canvas self-contained — it manages
+//   its own RAF bridge rather than requiring the parent to inject it.
+//   Either approach works; this keeps SceneRoot independent and explicit about what drives it.
+function LenisRAFDriver() {
+  const lenis = useLenis()
+  useFrame(() => {
+    if (lenis) lenis.raf(performance.now())
+  })
+  return null
+}
 
 export function SceneRoot() {
   const tier = useExperienceTier()
@@ -27,6 +46,12 @@ export function SceneRoot() {
         })
       }}
     >
+      {/*
+        LenisRAFDriver drives Lenis from r3f's RAF tick.
+        This ensures ONE RAF loop for both scroll and 3D rendering.
+        autoRaf: false in LenisProvider is the paired setting that makes this work.
+      */}
+      <LenisRAFDriver />
       {/* Phase 2+ adds scene content here */}
     </Canvas>
   )
