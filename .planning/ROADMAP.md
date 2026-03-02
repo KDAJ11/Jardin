@@ -12,7 +12,7 @@ Build a 3D immersive pre-launch hype page for Jardin Lagos, delivering a luxury 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Project scaffold, single canvas architecture, GPU detection, Lenis scroll, preloader, and mobile fallback infrastructure
+- [x] **Phase 1: Foundation** - Project scaffold, single canvas architecture, GPU detection, Lenis scroll, preloader, and mobile fallback infrastructure
 - [ ] **Phase 2: Scene Skeleton** - Camera spline, lighting, section containers, scroll-to-camera coupling, and mobile CSS scene fallback
 - [ ] **Phase 3: 3D Content** - Botanical hero elements, particle system, pillar section 3D moments, and tuned camera transitions (parallel with Phase 4)
 - [ ] **Phase 4: HTML Overlay** - Section copy reveals, hover interactions, waitlist form, floating CTA, countdown timer, and submit confirmation (parallel with Phase 3)
@@ -85,7 +85,7 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 4/4 | Checkpoint — awaiting human verify | - |
+| 1. Foundation | 4/4 | Complete   | 2026-03-02 |
 | 2. Scene Skeleton | 0/TBD | Not started | - |
 | 3. 3D Content | 0/TBD | Not started | - |
 | 4. HTML Overlay | 0/TBD | Not started | - |

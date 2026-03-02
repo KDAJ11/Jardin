@@ -54,11 +54,11 @@ completed: 2026-03-02
 
 ## Performance
 
-- **Duration:** ~3 min
+- **Duration:** ~17 min (including human verification checkpoint)
 - **Started:** 2026-03-02T14:54:24Z
-- **Completed:** 2026-03-02T14:57:00Z (pre-checkpoint)
-- **Tasks (auto):** 2
-- **Files modified:** 3 (1 created, 2 modified)
+- **Completed:** 2026-03-02T15:11:00Z (post-checkpoint approval)
+- **Tasks (auto):** 2 + 1 checkpoint
+- **Files modified:** 4 (1 created, 3 modified — includes main.tsx fix)
 
 ## Accomplishments
 
@@ -72,8 +72,10 @@ Each task was committed atomically:
 
 1. **Task 1: Build Preloader and update SceneRoot with Lenis RAF driver** - `39e4001` (feat)
 2. **Task 2: Wire all Phase 1 components into the final App.tsx** - `20f57e5` (feat)
+3. **Auto-fix: Add try/catch around getGPUTier in main.tsx** - `975ada7` (fix — Rule 1: Bug)
+4. **Task 3: Checkpoint verified and approved** - human-verify gate passed 2026-03-02
 
-**Plan metadata:** (docs commit follows after checkpoint)
+**Plan metadata:** (docs commit follows)
 
 ## Files Created/Modified
 
@@ -166,22 +168,35 @@ src/assets/config.ts            — ASSETS manifest for image slots
 
 ### Auto-fixed Issues
 
-None - plan executed exactly as written. The note in Task 1 about using `useLenis()` (no-arg form) was already the established pattern from Plan 03. SceneRoot encapsulates `LenisRAFDriver` rather than importing `LenisFrameDriver` from LenisProvider.tsx — this is functionally identical but keeps the component self-contained.
+**1. [Rule 1 - Bug] Added try/catch around getGPUTier in main.tsx to prevent blank screen on GPU detection failure**
+- **Found during:** Task 2 verification (build + runtime testing)
+- **Issue:** The async IIFE in `main.tsx` awaited `getGPUTier()` with no error handling. If GPU detection threw (e.g., WebGL context creation failure, timeout, or network error fetching benchmark data), the entire React tree would never mount — resulting in a permanent blank screen.
+- **Fix:** Wrapped `getGPUTier()` in try/catch; on failure, falls back to `tier: 0` and stores `'static'` in the Zustand store. React still mounts and the CSS fallback renders correctly.
+- **Files modified:** `src/main.tsx`
+- **Verification:** Build exits 0; confirmed tier 0 fallback path is reachable
+- **Committed in:** `975ada7` (fix commit)
+
+*Note on other deviations:* The note in Task 1 about using `useLenis()` (no-arg form) was already the established pattern from Plan 03. SceneRoot encapsulates `LenisRAFDriver` rather than importing `LenisFrameDriver` from LenisProvider.tsx — this is functionally identical but keeps the component self-contained.
+
+---
+
+**Total deviations:** 1 auto-fixed (Rule 1 — bug fix)
+**Impact on plan:** Auto-fix essential for error resilience. No scope creep.
 
 ## Checkpoint Status
 
-**Awaiting human verification** of all 4 Phase 1 requirements:
+**Human verification APPROVED** (2026-03-02) — all 4 Phase 1 requirements confirmed visually:
 
-1. FOUND-01: Preloader animation (wordmark draw + sub-text fade + overlay fade)
-2. FOUND-02: Custom cursor (ring + gold dot, hover expand, click compress)
-3. FOUND-03: Smooth scroll (Lenis momentum feel)
-4. FOUND-04 / PLSH-03: GPU tier detection + prefers-reduced-motion CSS fallback
+1. FOUND-01: Preloader animation — JARDIN wordmark draws in on `--color-void` background; "Victoria Island · Lagos" fades in below; overlay fades out at ~2.8s and reveals page content. Ink-flow feel confirmed.
+2. FOUND-02: Custom cursor — OS cursor hidden; 16px ivory ring + gold dot follows mouse; expands to 40px gold on hover over JARDIN heading; compresses on click. Desktop-only confirmed.
+3. FOUND-03: Smooth scroll — Lenis momentum feel confirmed; physically smooth deceleration with lerp: 0.08 noticeably different from native browser scroll.
+4. FOUND-04 / PLSH-03: GPU tier detected before first render, tier stored in Zustand; no WebGL errors in DevTools. Enabling prefers-reduced-motion triggers CSS fallback (forest gradient + wordmark) with no canvas.
 
-The checkpoint gate is blocking — Phase 2 should not begin until these are visually confirmed.
+Phase 1 is complete. Phase 2 may begin.
 
 ---
 *Phase: 01-foundation*
-*Completed: 2026-03-02 (pending human verification checkpoint)*
+*Completed: 2026-03-02*
 
 ## Self-Check: PASSED
 
@@ -189,6 +204,7 @@ All required files verified present on disk:
 - FOUND: src/components/html/Preloader.tsx (exports Preloader, phase state machine, onComplete callback)
 - FOUND: src/components/canvas/SceneRoot.tsx (contains LenisRAFDriver, useLenis, useFrame, lenis.raf)
 - FOUND: src/App.tsx (contains LenisProvider, SceneRoot, CssFallback, CustomCursor, Preloader, showPreloader)
+- FOUND: src/main.tsx (try/catch around getGPUTier, tier 0 fallback)
 - FOUND: .planning/phases/01-foundation/01-04-SUMMARY.md
 
-Commits 39e4001 and 20f57e5 confirmed in git log. Build exits 0 (✓ built in 3.82s).
+Commits 39e4001, 20f57e5, 975ada7 confirmed in git log. Human verification checkpoint APPROVED 2026-03-02. Phase 1 complete.

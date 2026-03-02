@@ -4,10 +4,10 @@
 
 ### Foundation (FOUND)
 
-- [ ] **FOUND-01**: User sees a cinematic preloader with wordmark reveal before the page content loads
+- [x] **FOUND-01**: User sees a cinematic preloader with wordmark reveal before the page content loads
 - [x] **FOUND-02**: User experiences a custom bespoke cursor on desktop that reinforces the luxury brand
 - [x] **FOUND-03**: User experiences buttery-smooth scrolling via Lenis across all devices
-- [ ] **FOUND-04**: User on a low-end or mobile device sees a graceful CSS-animated fallback instead of WebGL
+- [x] **FOUND-04**: User on a low-end or mobile device sees a graceful CSS-animated fallback instead of WebGL
 
 ### 3D Hero (HERO)
 
@@ -34,7 +34,7 @@
 
 - [ ] **PLSH-01**: User experiences post-processing effects (bloom, vignette) that elevate the 3D scene to a cinematic quality
 - [ ] **PLSH-02**: User with `prefers-reduced-motion` enabled sees a static, non-animated fallback experience
-- [ ] **PLSH-03**: GPU tier is detected on load and experience is automatically degraded for low-end hardware
+- [x] **PLSH-03**: GPU tier is detected on load and experience is automatically degraded for low-end hardware
 
 ---
 

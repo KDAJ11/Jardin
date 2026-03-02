@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 1 — Foundation (awaiting human verification checkpoint)
+**Current focus:** Phase 2 — Scene Skeleton (Phase 1 complete)
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation)
-Plan: 4 of 4 in current phase
-Status: Checkpoint — awaiting human visual verification
-Last activity: 2026-03-02 — Plan 04 tasks complete; paused at checkpoint:human-verify
+Phase: 1 of 5 (Foundation) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
+Status: Phase 1 complete — human verification passed; ready for Phase 2
+Last activity: 2026-03-02 — Plan 04 checkpoint approved; Phase 1 all requirements confirmed
 
 Progress: [████░░░░░░] 20%
 
@@ -27,10 +27,10 @@ Progress: [████░░░░░░] 20%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Foundation | 3 complete + 1 at checkpoint | 26 min | 7 min |
+| 1. Foundation | 4 complete | 43 min | 11 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (3 min pre-checkpoint)
+- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (17 min incl. checkpoint)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -58,6 +58,7 @@ Recent decisions affecting current work:
 - [01-04]: Preloader uses CSS stroke-dashoffset on SVG <text> as Phase 1 placeholder — replace with <path> from Figma when vector assets available
 - [01-04]: LenisRAFDriver encapsulated in SceneRoot (not just LenisProvider) — keeps Canvas component self-contained; functionally identical to LenisFrameDriver from Plan 03
 - [01-04]: showPreloader useState(true) in App.tsx — Preloader is pure controlled component, App owns mount/unmount decision
+- [01-04]: try/catch added around getGPUTier in main.tsx — on failure, defaults to tier 0 / static so React tree always mounts
 
 ### Pending Todos
 
@@ -73,5 +74,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Plan 04 checkpoint:human-verify — preloader animation, cursor, scroll, GPU tier all need visual confirmation at http://localhost:5173
+Stopped at: Phase 1 complete — Plan 04 checkpoint approved; all 4 requirements (FOUND-01 through FOUND-04, PLSH-03) visually confirmed; ready to begin Phase 2 planning
 Resume file: None
