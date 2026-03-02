@@ -4,6 +4,8 @@ import { useLenis } from 'lenis/react'
 import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
 import { CameraRig } from './CameraRig'
+import { SceneSections } from './SceneSection'
+import { SceneLighting } from './SceneLighting'
 
 // LenisRAFDriver — bridges the Lenis scroll engine with r3f's requestAnimationFrame loop.
 // Must render inside <Canvas> because useFrame is only available to Canvas descendants.
@@ -81,10 +83,11 @@ export function SceneRoot() {
       */}
       <LenisRAFDriver />
       <CameraRig />
+      <SceneLighting />
+      <SceneSections />
       {/* TODO Phase 3: remove DebugPath, axesHelper, gridHelper once camera path confirmed */}
       <DebugPath />
       <axesHelper args={[5]} />
-      <ambientLight intensity={0.5} />
       <gridHelper args={[40, 20, '#1c2e1e', '#111811']} />
     </Canvas>
   )
