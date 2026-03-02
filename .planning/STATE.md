@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:43:42.000Z"
+last_updated: "2026-03-02T16:51:12.065Z"
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 17
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 
 ## Current Position
 
-Phase: 4 of 5 (HTML Overlay) — In Progress
-Plan: 4 of 4 in current phase — Plans 01/02/03 COMPLETE; Plan 04 (App.tsx wiring) is next
-Status: Phase 4 Plan 01 complete — SectionOverlay, HeroOverlay, PillarCard components; sections.css with IntersectionObserver+GSAP reveals and hover micro-interactions; build exits 0
-Last activity: 2026-03-02 — Plan 01 complete; all section content components ready; gsap@3.12.7 installed; Plan 04 (App.tsx wiring) is next
+Phase: 4 of 4 (HTML Overlay) — COMPLETE
+Plan: 4 of 4 in current phase — ALL PLANS COMPLETE
+Status: Phase 4 Plan 04 complete — all Phase 4 components wired into App.tsx; SectionOverlay + FloatingCTA + WaitlistForm (#section-waitlist) + CountdownTimer all live; both full-tier and static-tier paths include the conversion flow; build exits 0
+Last activity: 2026-03-02 — Phase 4 complete; all six Phase 4 success criteria (SECT-03, SECT-04, WAIT-01, WAIT-02, WAIT-03, WAIT-04) implemented and observable in the running app
 
-Progress: [██████████] 94%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [██████████] 94%
 | Phase 04-html-overlay P03 | 3 | 2 tasks | 4 files |
 | Phase 04-html-overlay P02 | 2 | 2 tasks | 3 files |
 | Phase 04-html-overlay P01 | 3 | 2 tasks | 4 files |
+| Phase 04-html-overlay P04 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -116,6 +117,9 @@ Recent decisions affecting current work:
 - [04-01]: gsap@3.12.7 exact pin (no caret) — consistent with all other production deps in this project
 - [04-01]: Hero panel has no reveal animation — above the fold, must be visible immediately on load
 - [04-01]: hasRevealed.current ref ensures one-shot reveal — no re-animation on scroll-back
+- [Phase 04-html-overlay]: FloatingCTA placed as direct LenisProvider child (before canvas wrapper) — z-index:50 operates at root stacking context, never confined by position:relative containers
+- [Phase 04-html-overlay]: HTML overlay minHeight changed from 500vh to 100vh — five 100vh section panels + waitlist section naturally define scroll height; 500vh was a Phase 1 placeholder
+- [Phase 04-html-overlay]: section#section-waitlist wrapper in SectionOverlay — FloatingCTA scroll target id applied to outer wrapper, not inside WaitlistForm component itself
 
 ### Pending Todos
 
@@ -131,5 +135,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 4 Plan 01 complete — SectionOverlay + HeroOverlay + PillarCard components built; sections.css with GSAP IntersectionObserver reveals and hover micro-interactions; gsap@3.12.7 installed; build exits 0; all Phase 4 plans 01-03 complete; ready for Plan 04 (App.tsx wiring)
+Stopped at: Phase 4 Plan 04 complete — all Phase 4 components wired into App.tsx; Phase 4 COMPLETE — all four plans done; SECT-03, SECT-04, WAIT-01, WAIT-02, WAIT-03, WAIT-04 all satisfied
 Resume file: None

@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Project scaffold, single canvas architecture, GPU detection, Lenis scroll, preloader, and mobile fallback infrastructure
 - [x] **Phase 2: Scene Skeleton** - Camera spline, lighting, section containers, scroll-to-camera coupling, and mobile CSS scene fallback
 - [x] **Phase 3: 3D Content** - Botanical hero elements, particle system, pillar section 3D moments, and tuned camera transitions (parallel with Phase 4)
-- [ ] **Phase 4: HTML Overlay** - Section copy reveals, hover interactions, waitlist form, floating CTA, countdown timer, and submit confirmation (parallel with Phase 3)
+- [x] **Phase 4: HTML Overlay** - Section copy reveals, hover interactions, waitlist form, floating CTA, countdown timer, and submit confirmation (parallel with Phase 3) (completed 2026-03-02)
 - [ ] **Phase 5: Postprocessing + QA** - Bloom/vignette effects, reduced-motion fallback, cross-device profiling, and deployment
 
 ## Phase Details
@@ -78,10 +78,10 @@ Plans:
   6. After a successful form submission, the visitor sees a confirmation animation that feels intentional — not a generic browser alert or a plain success message
 **Plans**: 4 plans
 Plans:
-- [ ] 04-01-PLAN.md — Section HTML overlay: GSAP scroll reveals + hover micro-interactions (SECT-03, SECT-04)
-- [ ] 04-02-PLAN.md — Waitlist form: Formspree submission + success animation (WAIT-01, WAIT-04)
-- [ ] 04-03-PLAN.md — FloatingCTA + CountdownTimer components (WAIT-02, WAIT-03)
-- [ ] 04-04-PLAN.md — App.tsx wiring + human verification checkpoint (all requirements)
+- [x] 04-01-PLAN.md — Section HTML overlay: GSAP scroll reveals + hover micro-interactions (SECT-03, SECT-04)
+- [x] 04-02-PLAN.md — Waitlist form: Formspree submission + success animation (WAIT-01, WAIT-04)
+- [x] 04-03-PLAN.md — FloatingCTA + CountdownTimer components (WAIT-02, WAIT-03)
+- [x] 04-04-PLAN.md — App.tsx wiring + human verification checkpoint (all requirements)
 
 ### Phase 5: Postprocessing + QA
 **Goal**: The experience is cinematic and production-ready — bloom and vignette elevate the 3D scene, accessibility requirements are met, the site loads within budget on Lagos 4G, and every critical device class is confirmed working before launch
@@ -104,5 +104,5 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
 | 3. 3D Content | 5/5 | Complete   | 2026-03-02 |
-| 4. HTML Overlay | 3/4 | In Progress|  |
+| 4. HTML Overlay | 4/4 | Complete   | 2026-03-02 |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |
