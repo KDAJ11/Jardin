@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { useExperienceTier } from './hooks/useExperienceTier'
 import { LenisProvider } from './components/html/LenisProvider'
 import { SceneRoot } from './components/canvas/SceneRoot'
-import { CssFallback } from './components/html/CssFallback'
+// Note: CssFallback (src/components/html/CssFallback.tsx) is intentionally not
+// imported here — it will be wired in Phase 5 for WebGL context loss recovery.
+// MobileCssScene is the scroll-aware replacement for the static tier.
 import { CustomCursor } from './components/html/CustomCursor'
+import { MobileCssScene } from './components/html/MobileCssScene'
 import { Preloader } from './components/html/Preloader'
 
 // App — fully wired Phase 1 entry point.
@@ -20,7 +23,8 @@ import { Preloader } from './components/html/Preloader'
 // Static tier (prefers-reduced-motion or Tier 0 GPU):
 //   <CustomCursor />
 //   <Preloader />
-//   <CssFallback />           ← luxury CSS-only experience, no canvas
+//   <MobileCssScene />        ← scroll-aware 5-section mobile experience, no canvas
+//   (CssFallback retained for Phase 5 WebGL context loss recovery)
 //
 // Preloader state:
 //   showPreloader starts true — Preloader renders above all content at z-index: 10000.
@@ -30,7 +34,7 @@ export default function App() {
   const tier = useExperienceTier()
   const [showPreloader, setShowPreloader] = useState(true)
 
-  // Static tier — CSS-only luxury experience, no Lenis / Canvas needed
+  // Static tier — scroll-aware mobile experience, no Lenis / Canvas needed
   if (tier === 'static') {
     return (
       <>
@@ -38,7 +42,7 @@ export default function App() {
         {showPreloader && (
           <Preloader onComplete={() => setShowPreloader(false)} />
         )}
-        <CssFallback />
+        <MobileCssScene />
       </>
     )
   }
@@ -70,7 +74,7 @@ export default function App() {
       </div>
 
       {/* HTML overlay — normal document flow, above canvas (z-index: 1) */}
-      <div style={{ position: 'relative', zIndex: 1, minHeight: '400vh' }}>
+      <div style={{ position: 'relative', zIndex: 1, minHeight: '500vh' }}>
         {/*
           Phase 2 adds 3D scene sections here.
           Phase 3 adds HTML overlay sections (hero copy, navigation, etc.).
