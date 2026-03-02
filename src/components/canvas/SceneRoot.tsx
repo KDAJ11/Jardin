@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import { useLenis } from 'lenis/react'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
 import { useMemoryGuard } from '../../hooks/useMemoryGuard'
@@ -8,6 +8,7 @@ import { SceneLighting } from './SceneLighting'
 import { SectionMoments } from './SectionMoments'
 import { HeroGeometry } from './HeroGeometry'
 import { HeroParticles } from './HeroParticles'
+import { PostProcessing } from './PostProcessing'
 
 // LenisRAFDriver — bridges the Lenis scroll engine with r3f's requestAnimationFrame loop.
 // Must render inside <Canvas> because useFrame is only available to Canvas descendants.
@@ -34,15 +35,25 @@ function MemoryGuard() {
   return null
 }
 
-export function SceneRoot() {
+interface SceneRootProps {
+  onContextLost?: () => void
+}
+
+// SceneRoot — the r3f Canvas plus all scene children.
+//
+// onContextLost: callback fired when the WebGL context is lost.
+//   App.tsx owns the contextLost state and decides whether to unmount SceneRoot
+//   and render CssFallback in its place. SceneRoot no longer returns null on its own
+//   — this keeps the Canvas teardown clean and gives App.tsx full control of the fallback.
+//
+// PostProcessing is the LAST Canvas child so EffectComposer composites the full scene.
+//   It is guarded by tier === 'full' — reduced and static tiers never mount it.
+export function SceneRoot({ onContextLost }: SceneRootProps) {
   const tier = useExperienceTier()
-  const [contextLost, setContextLost] = useState(false)
 
   const handleContextLost = useCallback(() => {
-    setContextLost(true)
-  }, [])
-
-  if (contextLost) return null // App.tsx will fall back to CssFallback
+    onContextLost?.()
+  }, [onContextLost])
 
   return (
     <Canvas
@@ -71,6 +82,8 @@ export function SceneRoot() {
       <HeroGeometry />
       <HeroParticles />
       <MemoryGuard />
+      {/* PostProcessing must be last — EffectComposer composites the full scene */}
+      {tier === 'full' && <PostProcessing />}
     </Canvas>
   )
 }
