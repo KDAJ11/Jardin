@@ -30,15 +30,20 @@ function isWebGLAvailable(): boolean {
   let tier: ExperienceTier = 'static'
 
   if (webglAvailable && !prefersReduced) {
-    // Self-host benchmarks to avoid CDN latency (see public/benchmarks/)
-    const gpuTier = await getGPUTier({ benchmarksURL: '/benchmarks' })
+    try {
+      // Self-host benchmarks to avoid CDN latency (see public/benchmarks/)
+      const gpuTier = await getGPUTier({ benchmarksURL: '/benchmarks' })
 
-    if (gpuTier.tier >= 2) {
-      tier = 'full'
-    } else if (gpuTier.tier === 1) {
+      if (gpuTier.tier >= 2) {
+        tier = 'full'
+      } else if (gpuTier.tier === 1) {
+        tier = 'reduced'
+      } else {
+        tier = 'static' // tier 0
+      }
+    } catch {
+      // GPU detection failed — fall back to reduced (WebGL is available, just can't benchmark)
       tier = 'reduced'
-    } else {
-      tier = 'static' // tier 0
     }
   }
 
