@@ -1,12 +1,12 @@
-// SceneSection — placeholder geometry for the 4+1 named scene sections.
+// SceneSection — configuration data for the 5 named scene sections.
 //
 // SECTION_CONFIGS is the single source of truth for:
-//   - Z positions (must match CameraRig control point depths)
-//   - Light colors consumed by SceneLighting
-//   - Scroll progress ranges for lighting transitions
+//   - Z positions (imported by CameraRig tuning reference)
+//   - Light colors (imported by SceneLighting)
+//   - Scroll progress ranges (imported by SceneLighting)
 //
-// Phase 3: replace the boxGeometry children with real botanical geometry.
-// The position/key structure and SECTION_CONFIGS data stay unchanged.
+// The wireframe SceneSections component was removed in Phase 3 —
+// SectionMoments (SectionMoments.tsx) provides the real 3D content.
 
 export interface SectionConfig {
   id: 'hero' | 'restaurant' | 'spa' | 'events' | 'rooftop'
@@ -73,22 +73,3 @@ export const SECTION_CONFIGS: SectionConfig[] = [
   },
 ]
 
-// SceneSections renders all 5 section volumes as wireframe boxes.
-// Wireframe is a deliberate "placeholder" visual signal — not an accident.
-// Box dimensions [width=8, height=5, depth=6] are generous enough to be visible
-// from the camera path at each section's Z depth.
-//
-// BoxGeometry and MeshBasicMaterial are disposed automatically by r3f when
-// the component unmounts — no manual cleanup needed.
-export function SceneSections() {
-  return (
-    <>
-      {SECTION_CONFIGS.map((section) => (
-        <mesh key={section.id} position={[0, 0, section.z]}>
-          <boxGeometry args={[8, 5, 6]} />
-          <meshBasicMaterial color={section.accentColor} wireframe />
-        </mesh>
-      ))}
-    </>
-  )
-}

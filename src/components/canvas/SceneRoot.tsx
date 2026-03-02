@@ -4,8 +4,8 @@ import { useLenis } from 'lenis/react'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
 import { useMemoryGuard } from '../../hooks/useMemoryGuard'
 import { CameraRig } from './CameraRig'
-import { SceneSections } from './SceneSection'
 import { SceneLighting } from './SceneLighting'
+import { SectionMoments } from './SectionMoments'
 import { HeroGeometry } from './HeroGeometry'
 import { HeroParticles } from './HeroParticles'
 
@@ -67,7 +67,7 @@ export function SceneRoot() {
       <LenisRAFDriver />
       <CameraRig />
       <SceneLighting />
-      <SceneSections />
+      <SectionMoments />
       <HeroGeometry />
       <HeroParticles />
       <MemoryGuard />
