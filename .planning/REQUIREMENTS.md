@@ -5,8 +5,8 @@
 ### Foundation (FOUND)
 
 - [ ] **FOUND-01**: User sees a cinematic preloader with wordmark reveal before the page content loads
-- [ ] **FOUND-02**: User experiences a custom bespoke cursor on desktop that reinforces the luxury brand
-- [ ] **FOUND-03**: User experiences buttery-smooth scrolling via Lenis across all devices
+- [x] **FOUND-02**: User experiences a custom bespoke cursor on desktop that reinforces the luxury brand
+- [x] **FOUND-03**: User experiences buttery-smooth scrolling via Lenis across all devices
 - [ ] **FOUND-04**: User on a low-end or mobile device sees a graceful CSS-animated fallback instead of WebGL
 
 ### 3D Hero (HERO)
@@ -84,4 +84,4 @@
 | PLSH-02 | Phase 5 | Reduced motion fallback |
 
 ---
-*Last updated: 2026-03-02 after 01-01 completion — scaffold, tokens, and store infrastructure in place*
+*Last updated: 2026-03-02 after 01-03 completion — FOUND-02 (cursor) and FOUND-03 (smooth scroll) implemented*

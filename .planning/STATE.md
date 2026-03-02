@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 1 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-03-02 — Plan 01 complete: project scaffold, packages, tokens, stores
+Last activity: 2026-03-02 — Plan 03 complete: Lenis smooth scroll, custom cursor
 
-Progress: [█░░░░░░░░░] 5%
+Progress: [███░░░░░░░] 15%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 7 min
-- Total execution time: 0.12 hours
+- Total plans completed: 3
+- Average duration: 8 min
+- Total execution time: 0.40 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Foundation | 1 | 7 min | 7 min |
+| 1. Foundation | 3 | 23 min | 8 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min)
-- Trend: —
+- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min)
+- Trend: Stable
 
 *Updated after each plan completion*
 
@@ -48,6 +48,10 @@ Recent decisions affecting current work:
 - [01-01]: React pinned to exact "19.2.4" (no caret) — r3f v9 requires react >=19 <19.3; caret risks breaking r3f on patch updates
 - [01-01]: Zustand v5 mandatory pattern is curried create<T>()() — double parens required for TypeScript inference; single-paren form drops types
 - [01-01]: All production dependency versions pinned exactly (no carets) — ensures reproducible builds across team/CI
+- [01-03]: autoRaf: false in ReactLenis is mandatory when r3f is on the page — prevents competing RAF loops causing scroll jitter
+- [01-03]: LenisFrameDriver uses useLenis() no-arg form inside Canvas (not ref forwarding) — simpler API, same result
+- [01-03]: Scroll to Zustand via getState().setScroll() in useLenis callback — zero React re-renders on scroll events
+- [01-03]: Cursor DOM manipulation via useRef direct style/class mutations — never useState for mouse position tracking
 
 ### Pending Todos
 
@@ -63,5 +67,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Completed 01-foundation/01-01-PLAN.md — scaffold, packages, tokens, Zustand stores
+Stopped at: Completed 01-foundation/01-03-PLAN.md — Lenis smooth scroll, LenisProvider, CustomCursor
 Resume file: None
