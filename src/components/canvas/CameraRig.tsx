@@ -3,26 +3,26 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { CatmullRomCurve3, Vector3 } from 'three'
 import { useScrollStore } from '../../store/scroll'
 
-// Control points — a gentle S-curve through the scene.
-// Phase 3 will tune these to match botanical art direction.
-// Z travels from +18 (hero, far forward) to -18 (rooftop, far back).
-// Y has a slight rise in the middle giving the camera a cinematic lift.
-// X drifts left then right for visual interest.
+// Control points — camera path through the 5 section compositions.
+// Z values align with SECTION_CONFIGS Z positions so the camera
+// arrives AT each section as scroll reaches that section's midpoint.
+// Y varies for cinematic framing: high at hero/spa, low at rooftop.
+// X drifts gently ±1 for parallax depth without wide arc sweeps.
 const CONTROL_POINTS = [
-  new Vector3(0,    2,   18),  // 0.0 — hero (top of page)
-  new Vector3(-1.5, 3,    9),  // 0.25 — restaurant entry
-  new Vector3(0,    4,    0),  // 0.5  — midpoint (spa/events)
-  new Vector3(1.5,  3,   -9),  // 0.75 — events exit
-  new Vector3(0,    1,  -18),  // 1.0  — rooftop (bottom of page)
+  new Vector3(0,    2.5,  18),  // 0.0 — hero approach (camera ahead of z=15)
+  new Vector3(-1,   2,     6),  // 0.25 — restaurant (aligns to z=6)
+  new Vector3(0,    3,    -3),  // 0.5  — spa (aligns to z=-3)
+  new Vector3(1,    2,   -10),  // 0.75 — events (aligns to z=-10)
+  new Vector3(0,    1.5, -16),  // 1.0  — rooftop (aligns to z=-16)
 ]
 
 // Module-scope curve avoids recreation on every render — same instance for the component's lifetime.
 const CURVE = new CatmullRomCurve3(CONTROL_POINTS, false, 'catmullrom', 0.5)
 
-// Lerp factor: 0.05 gives a luxurious lag behind scroll input.
-// Not too fast (snap) not too slow (delayed feel).
-// Phase 3 can raise to 0.08 if transitions feel sluggish against final geometry.
-const LERP_FACTOR = 0.05
+// Lerp factor: 0.08 gives a crisper but still luxurious lag behind scroll input.
+// Raised from 0.05 (Phase 2) per Phase 3 art direction — real geometry benefits
+// from slightly snappier transitions to keep section compositions legible.
+const LERP_FACTOR = 0.08
 
 export function CameraRig() {
   const { camera } = useThree()
