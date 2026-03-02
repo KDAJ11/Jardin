@@ -194,3 +194,15 @@ None — no external service configuration required.
 ---
 *Phase: 01-foundation*
 *Completed: 2026-03-02*
+
+## Self-Check: PASSED
+
+All required files verified present on disk:
+- FOUND: src/main.tsx (contains getGPUTier, useExperienceStore.getState().setTier)
+- FOUND: src/App.tsx (contains tier !== 'static' conditional)
+- FOUND: src/components/canvas/SceneRoot.tsx (contains Canvas, dpr={[1, 1.5]}, webglcontextlost)
+- FOUND: src/components/html/CssFallback.tsx (contains JARDIN wordmark, Victoria Island tagline)
+- FOUND: public/benchmarks/ (16 GPU benchmark JSON files)
+- FOUND: .planning/phases/01-foundation/01-02-SUMMARY.md
+
+Commits 45011a5 and 21f814a confirmed in git log. Build exits 0.
