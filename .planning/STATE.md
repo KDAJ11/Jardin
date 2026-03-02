@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:26:37Z"
+last_updated: "2026-03-02T16:33:58Z"
 progress:
   total_phases: 4
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 17
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 3 — 3D Content; Plan 02 complete
+**Current focus:** Phase 4 — HTML Overlay; Phase 3 complete
 
 ## Current Position
 
-Phase: 3 of 5 (3D Content) — In Progress
-Plan: 2 of 5 in current phase — COMPLETE
-Status: Phase 3 Plan 02 complete — HeroGeometry.tsx created with 7 LatheGeometry leaf forms at hero Z=15; scroll-aware heroPresence scale; mounted in SceneRoot; build exits 0
-Last activity: 2026-03-02 — Plan 02 complete; HeroGeometry mounted in SceneRoot; HERO-02 requirement satisfied
+Phase: 3 of 5 (3D Content) — COMPLETE
+Plan: 5 of 5 in current phase — COMPLETE
+Status: Phase 3 complete — SectionMoments mounted in SceneRoot; SceneSections wireframe placeholders removed; full 3D experience live (HeroGeometry + HeroParticles + 4 section moments); build exits 0
+Last activity: 2026-03-02 — Plan 05 complete; Phase 3 all 5 plans done; ready for Phase 4 HTML Overlay
 
-Progress: [█████████░] 56%
+Progress: [██████████] 82%
 
 ## Performance Metrics
 
@@ -52,6 +52,7 @@ Progress: [█████████░] 56%
 | Phase 03-3d-content P03 | 126 | 2 tasks | 2 files |
 | Phase 03-3d-content P02 | 3 | 2 tasks | 2 files |
 | Phase 03-3d-content P04 | 3 | 1 task | 1 file |
+| Phase 03-3d-content P05 | 1 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -100,6 +101,8 @@ Recent decisions affecting current work:
 - [03-04]: EdgesGeometry derived from another geometry must be explicitly disposed in its own useEffect — not included in parent geometry cleanup automatically
 - [03-04]: LineBasicMaterial requires explicit .dispose() call — not automatically cleaned up by r3f's standard material system
 - [03-04]: SectionMoments not mounted in SceneRoot in this plan — deliberate Wave 2 separation; Plans 02/03/04 run in parallel; Plan 05 integrates and removes SceneSections wireframes
+- [03-05]: SceneSections function export removed entirely from SceneSection.tsx — file is now config-only; SectionConfig interface and SECTION_CONFIGS array retained for SceneLighting import
+- [03-05]: SectionMoments placed between SceneLighting and HeroGeometry in Canvas children order — same position as original SceneSections; logical ordering preserved
 
 ### Pending Todos
 
@@ -115,5 +118,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 3 Plan 04 complete — SectionMoments.tsx created (218 lines) with RestaurantMoment/SpaMoment/EventsMoment/RooftopMoment sub-components; sectionPresence helper; all geometry/materials disposed; TypeScript clean; not yet mounted in SceneRoot (Plan 05)
+Stopped at: Phase 3 Plan 05 complete — SectionMoments mounted in SceneRoot; SceneSections wireframe placeholders removed; all Phase 3 components live; build exits 0; Phase 3 COMPLETE — ready for Phase 4 HTML Overlay
 Resume file: None
