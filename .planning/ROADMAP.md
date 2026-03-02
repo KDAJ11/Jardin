@@ -13,7 +13,7 @@ Build a 3D immersive pre-launch hype page for Jardin Lagos, delivering a luxury 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project scaffold, single canvas architecture, GPU detection, Lenis scroll, preloader, and mobile fallback infrastructure
-- [ ] **Phase 2: Scene Skeleton** - Camera spline, lighting, section containers, scroll-to-camera coupling, and mobile CSS scene fallback
+- [x] **Phase 2: Scene Skeleton** - Camera spline, lighting, section containers, scroll-to-camera coupling, and mobile CSS scene fallback
 - [ ] **Phase 3: 3D Content** - Botanical hero elements, particle system, pillar section 3D moments, and tuned camera transitions (parallel with Phase 4)
 - [ ] **Phase 4: HTML Overlay** - Section copy reveals, hover interactions, waitlist form, floating CTA, countdown timer, and submit confirmation (parallel with Phase 3)
 - [ ] **Phase 5: Postprocessing + QA** - Bloom/vignette effects, reduced-motion fallback, cross-device profiling, and deployment
@@ -45,8 +45,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 02-01-PLAN.md — CameraRig: CatmullRomCurve3 spline + scroll-driven lerp coupling
 - [x] 02-02-PLAN.md — Scene section containers (5 wireframe boxes) + per-section ambient/directional lighting
-- [ ] 02-03-PLAN.md — Mobile CSS scene: scroll-aware 5-panel gradient + parallax typography
-- [ ] 02-04-PLAN.md — Memory guard hook + disposal verification + Phase 2 human checkpoint
+- [x] 02-03-PLAN.md — Mobile CSS scene: scroll-aware 5-panel gradient + parallax typography
+- [x] 02-04-PLAN.md — Memory guard hook + disposal verification + Phase 2 human checkpoint
 
 ### Phase 3: 3D Content
 **Goal**: The 3D scene has its full art-directed content — botanical hero geometry, particles, and four distinct pillar section 3D moments — with the camera tuned to arrive at each composition as the user scrolls
@@ -91,7 +91,7 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
-| 2. Scene Skeleton | 3/4 | In Progress|  |
+| 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
 | 3. 3D Content | 0/TBD | Not started | - |
 | 4. HTML Overlay | 0/TBD | Not started | - |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |

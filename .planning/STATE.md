@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-last_updated: "2026-03-02T15:42:00Z"
+last_updated: "2026-03-02T15:53:22Z"
 progress:
   total_phases: 2
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -18,33 +18,33 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 2 — Scene Skeleton (Phase 1 complete)
+**Current focus:** Phase 2 — Scene Skeleton COMPLETE; ready for Phase 3
 
 ## Current Position
 
-Phase: 2 of 5 (Scene Skeleton) — IN PROGRESS
-Plan: 3 of 4 in current phase — COMPLETE
-Status: Phase 2 Plan 02 complete — 5 wireframe section boxes + scroll-interpolated SceneLighting with pre-allocated Color objects; HERO-01 delivered
-Last activity: 2026-03-02 — Plan 02 complete; SceneSection + SceneLighting built and committed; build exits 0
+Phase: 2 of 5 (Scene Skeleton) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE
+Status: Phase 2 complete — useMemoryGuard dev hook wired; DebugPath TubeGeometry disposal confirmed; all 4 Phase 2 success criteria met
+Last activity: 2026-03-02 — Plan 04 complete; useMemoryGuard.ts created; SceneRoot updated with MemoryGuard; build exits 0
 
-Progress: [████▒░░░░░] 25%
+Progress: [████████░░] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3 (Plan 04 pending checkpoint approval)
-- Average duration: 7 min
-- Total execution time: 0.43 hours
+- Total plans completed: 8 (Phase 2 complete)
+- Average duration: 7.6 min
+- Total execution time: 0.61 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 4 complete | 43 min | 11 min |
-| 2. Scene Skeleton | 2 complete | 7 min | 3.5 min |
+| 2. Scene Skeleton | 4 complete | 25 min | 6.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (17 min incl. checkpoint), 02-01 (4 min)
+- Last 5 plans: 01-04 (17 min incl. checkpoint), 02-01 (4 min), 02-02 (3 min), 02-03 (12 min), 02-04 (6 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -82,6 +82,9 @@ Recent decisions affecting current work:
 - [02-02]: LIGHT_LERP=0.04 chosen slightly faster than CameraRig's 0.05 — lights lead the camera so atmosphere is in sync with composition changes
 - [02-02]: SECTION_CONFIGS (in SceneSection.tsx) is single source of truth for both Z positions and lighting data — SceneLighting imports from SceneSection, no duplication
 - [02-02]: Pre-allocate Color objects via useMemo, mutate in useFrame — never new Color() inside useFrame (heap allocation avoidance)
+- [02-04]: import.meta.env.DEV guard inside useFrame (not wrapping hook call) — hook API stays unconditional, dev check is internal
+- [02-04]: lastGeometries.current initialised to -1 as sentinel — skips first-interval false-positive growth check on initial mount
+- [02-04]: DebugPath disposal confirmed from 02-01 — useMemo geometry + paired useEffect cleanup pattern established for all Phase 3 geometry
 
 ### Pending Todos
 
@@ -97,5 +100,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 2 Plan 02 complete — SceneSection (5 wireframe section volumes at Z 15/6/-3/-10/-16) and SceneLighting (scroll-interpolated ambient+directional lights, LIGHT_LERP 0.04) built; SceneRoot updated; TypeScript clean; build exits 0; ready for Phase 2 Plan 03
+Stopped at: Phase 2 Plan 04 complete — useMemoryGuard.ts created (46 lines, dev-only renderer.info.memory logger); MemoryGuard Canvas component added to SceneRoot; DebugPath TubeGeometry disposal confirmed; all 4 Phase 2 success criteria met; Phase 2 Scene Skeleton COMPLETE; build exits 0; ready for Phase 3
 Resume file: None
