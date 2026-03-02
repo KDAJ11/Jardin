@@ -104,5 +104,5 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 | 1. Foundation | 4/4 | Complete   | 2026-03-02 |
 | 2. Scene Skeleton | 4/4 | Complete   | 2026-03-02 |
 | 3. 3D Content | 5/5 | Complete   | 2026-03-02 |
-| 4. HTML Overlay | 0/4 | Planned | - |
+| 4. HTML Overlay | 2/4 | In Progress|  |
 | 5. Postprocessing + QA | 0/TBD | Not started | - |

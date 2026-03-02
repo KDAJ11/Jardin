@@ -25,10 +25,10 @@
 
 ### Waitlist (WAIT)
 
-- [ ] **WAIT-01**: User can submit their email to join the Jardin waitlist via a form (powered by Formspree, zero backend)
-- [ ] **WAIT-02**: User sees a floating, persistent waitlist CTA button visible throughout their entire scroll journey
-- [ ] **WAIT-03**: User sees a subtle countdown timer showing days/hours/minutes until the June 1, 2026 launch
-- [ ] **WAIT-04**: User sees a graceful success animation confirming their waitlist submission
+- [x] **WAIT-01**: User can submit their email to join the Jardin waitlist via a form (powered by Formspree, zero backend)
+- [x] **WAIT-02**: User sees a floating, persistent waitlist CTA button visible throughout their entire scroll journey
+- [x] **WAIT-03**: User sees a subtle countdown timer showing days/hours/minutes until the June 1, 2026 launch
+- [x] **WAIT-04**: User sees a graceful success animation confirming their waitlist submission
 
 ### Polish (PLSH)
 

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:39:37.328Z"
+last_updated: "2026-03-02T16:44:03.683Z"
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 17
-  completed_plans: 13
+  completed_plans: 15
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-03-02)
 
 ## Current Position
 
-Phase: 3 of 5 (3D Content) — COMPLETE
-Plan: 5 of 5 in current phase — COMPLETE
-Status: Phase 3 complete — SectionMoments mounted in SceneRoot; SceneSections wireframe placeholders removed; full 3D experience live (HeroGeometry + HeroParticles + 4 section moments); build exits 0
-Last activity: 2026-03-02 — Plan 05 complete; Phase 3 all 5 plans done; ready for Phase 4 HTML Overlay
+Phase: 4 of 5 (HTML Overlay) — In Progress
+Plan: 3 of 4 in current phase — Plan 03 COMPLETE
+Status: Phase 4 Plan 03 complete — FloatingCTA (z-index 50, 3s entrance) and CountdownTimer (WAT +01:00, 60s tick) built; floating.css with all token-only styles; build exits 0
+Last activity: 2026-03-02 — Plan 03 complete; FloatingCTA and CountdownTimer ready; Plan 04 (App.tsx wiring) is next
 
-Progress: [██████████] 82%
+Progress: [██████████] 88%
 
 ## Performance Metrics
 
@@ -53,6 +53,8 @@ Progress: [██████████] 82%
 | Phase 03-3d-content P02 | 3 | 2 tasks | 2 files |
 | Phase 03-3d-content P04 | 3 | 1 task | 1 file |
 | Phase 03-3d-content P05 | 1 | 2 tasks | 2 files |
+| Phase 04-html-overlay P03 | 3 | 2 tasks | 4 files |
+| Phase 04-html-overlay P02 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -103,6 +105,12 @@ Recent decisions affecting current work:
 - [03-04]: SectionMoments not mounted in SceneRoot in this plan — deliberate Wave 2 separation; Plans 02/03/04 run in parallel; Plan 05 integrates and removes SceneSections wireframes
 - [03-05]: SceneSections function export removed entirely from SceneSection.tsx — file is now config-only; SectionConfig interface and SECTION_CONFIGS array retained for SceneLighting import
 - [03-05]: SectionMoments placed between SceneLighting and HeroGeometry in Canvas children order — same position as original SceneSections; logical ordering preserved
+- [Phase 04-html-overlay]: FloatingCTA z-index 50 — above canvas (0) and HTML overlay (1), below CustomCursor (9999) and Preloader (10000)
+- [Phase 04-html-overlay]: CountdownTimer WAT via ISO 8601 offset +01:00 in Date constructor — TZ-agnostic, correct for all visitor timezones
+- [Phase 04-html-overlay]: setInterval(tick, 60_000) for countdown — matches minutes-only display cadence, avoids 60x wasted renders from 1s interval
+- [Phase 04-html-overlay]: Plain fetch chosen over @formspree/react SDK — zero extra dependency, same API surface
+- [Phase 04-html-overlay]: WaitlistForm: VITE_FORMSPREE_ID warns in dev if unset, enters error state — does NOT crash so UI is testable without Formspree configured
+- [Phase 04-html-overlay]: WaitlistForm success state replaces entire form section — animated SVG ring+checkmark, no toast/alert
 
 ### Pending Todos
 
@@ -118,5 +126,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Phase 3 Plan 05 complete — SectionMoments mounted in SceneRoot; SceneSections wireframe placeholders removed; all Phase 3 components live; build exits 0; Phase 3 COMPLETE — ready for Phase 4 HTML Overlay
+Stopped at: Phase 4 Plan 03 complete — FloatingCTA and CountdownTimer built; floating.css created; WAIT-02 and WAIT-03 requirements satisfied; build exits 0; ready for Phase 4 Plan 04 (App.tsx wiring)
 Resume file: None
