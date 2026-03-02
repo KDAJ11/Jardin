@@ -5,32 +5,32 @@
 See: .planning/PROJECT.md (updated 2026-03-02)
 
 **Core value:** Every visitor should feel like they're glimpsing a world-class escape — and immediately want to be part of it before it opens.
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 1 — Foundation (awaiting human verification checkpoint)
 
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 3 of 4 in current phase
-Status: In progress
-Last activity: 2026-03-02 — Plan 03 complete: Lenis smooth scroll, custom cursor
+Plan: 4 of 4 in current phase
+Status: Checkpoint — awaiting human visual verification
+Last activity: 2026-03-02 — Plan 04 tasks complete; paused at checkpoint:human-verify
 
-Progress: [███░░░░░░░] 15%
+Progress: [████░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 8 min
-- Total execution time: 0.40 hours
+- Total plans completed: 3 (Plan 04 pending checkpoint approval)
+- Average duration: 7 min
+- Total execution time: 0.43 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. Foundation | 3 | 23 min | 8 min |
+| 1. Foundation | 3 complete + 1 at checkpoint | 26 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min)
+- Last 5 plans: 01-01 (7 min), 01-02 (7 min est), 01-03 (9 min), 01-04 (3 min pre-checkpoint)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -55,6 +55,9 @@ Recent decisions affecting current work:
 - [01-03]: LenisFrameDriver uses useLenis() no-arg form inside Canvas (not ref forwarding) — simpler API, same result
 - [01-03]: Scroll to Zustand via getState().setScroll() in useLenis callback — zero React re-renders on scroll events
 - [01-03]: Cursor DOM manipulation via useRef direct style/class mutations — never useState for mouse position tracking
+- [01-04]: Preloader uses CSS stroke-dashoffset on SVG <text> as Phase 1 placeholder — replace with <path> from Figma when vector assets available
+- [01-04]: LenisRAFDriver encapsulated in SceneRoot (not just LenisProvider) — keeps Canvas component self-contained; functionally identical to LenisFrameDriver from Plan 03
+- [01-04]: showPreloader useState(true) in App.tsx — Preloader is pure controlled component, App owns mount/unmount decision
 
 ### Pending Todos
 
@@ -70,5 +73,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Completed 01-foundation/01-03-PLAN.md — Lenis smooth scroll, LenisProvider, CustomCursor
+Stopped at: Plan 04 checkpoint:human-verify — preloader animation, cursor, scroll, GPU tier all need visual confirmation at http://localhost:5173
 Resume file: None

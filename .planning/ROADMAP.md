@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Scrolling on any device feels physically smooth and momentum-based with no jank or stutter
   4. A visitor on a low-end device or with WebGL unavailable sees a polished CSS fallback — the luxury impression does not degrade to a broken page
   5. On page load, GPU tier is detected and logged; the experience tier (full / reduced / static) is determined before the first frame renders
-**Plans**: 4 (01-01, 01-02, 01-03 complete; 01-04 pending)
+**Plans**: 4 (01-01, 01-02, 01-03, 01-04 complete — pending human verification checkpoint)
 
 ### Phase 2: Scene Skeleton
 **Goal**: The scroll-driven 3D architecture is structurally correct — the camera moves through a scene as the user scrolls, HTML content overlays it cleanly, and the mobile CSS scene is confirmed working before 3D art direction begins
@@ -85,7 +85,7 @@ Phases execute in dependency order: 1 → 2 → (3 and 4 in parallel) → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 3/4 | In progress | - |
+| 1. Foundation | 4/4 | Checkpoint — awaiting human verify | - |
 | 2. Scene Skeleton | 0/TBD | Not started | - |
 | 3. 3D Content | 0/TBD | Not started | - |
 | 4. HTML Overlay | 0/TBD | Not started | - |
