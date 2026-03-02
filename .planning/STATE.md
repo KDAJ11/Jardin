@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-02T16:56:43.349Z"
+last_updated: "2026-03-02T17:07:25.357Z"
 progress:
-  total_phases: 4
+  total_phases: 5
   completed_phases: 4
-  total_plans: 17
-  completed_plans: 17
+  total_plans: 20
+  completed_plans: 18
 ---
 
 # Project State
@@ -57,6 +57,7 @@ Progress: [██████████] 100%
 | Phase 04-html-overlay P02 | 2 | 2 tasks | 3 files |
 | Phase 04-html-overlay P01 | 3 | 2 tasks | 4 files |
 | Phase 04-html-overlay P04 | 2 | 2 tasks | 3 files |
+| Phase 05-postprocessing-qa P02 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -120,6 +121,9 @@ Recent decisions affecting current work:
 - [Phase 04-html-overlay]: FloatingCTA placed as direct LenisProvider child (before canvas wrapper) — z-index:50 operates at root stacking context, never confined by position:relative containers
 - [Phase 04-html-overlay]: HTML overlay minHeight changed from 500vh to 100vh — five 100vh section panels + waitlist section naturally define scroll height; 500vh was a Phase 1 placeholder
 - [Phase 04-html-overlay]: section#section-waitlist wrapper in SectionOverlay — FloatingCTA scroll target id applied to outer wrapper, not inside WaitlistForm component itself
+- [Phase 05-02]: main.tsx prefersReduced routing already correct — no modification needed
+- [Phase 05-02]: reducedMotion guard is early return inside useFrame callback not around hook call — hooks-rules compliant
+- [Phase 05-02]: Meshes remain mounted and visible under reduced motion — all content stays accessible, only animation ticks frozen
 
 ### Pending Todos
 
