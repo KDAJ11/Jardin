@@ -1,7 +1,9 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLenis } from 'lenis/react'
+import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
 import { useExperienceTier } from '../../hooks/useExperienceTier'
+import { CameraRig } from './CameraRig'
 
 // LenisRAFDriver — bridges the Lenis scroll engine with r3f's requestAnimationFrame loop.
 // Must render inside <Canvas> because useFrame is only available to Canvas descendants.
@@ -19,6 +21,32 @@ function LenisRAFDriver() {
     if (lenis) lenis.raf(performance.now())
   })
   return null
+}
+
+// TODO Phase 3: remove DebugPath, axesHelper, gridHelper once camera path confirmed
+// DebugPath renders the exact camera spline as a gold wireframe tube so the path
+// is visible during development. Disposed on unmount to avoid GPU memory leaks.
+function DebugPath() {
+  const tubeGeometry = useMemo(() => {
+    const curve = new CatmullRomCurve3([
+      new Vector3(0,    2,   18),
+      new Vector3(-1.5, 3,    9),
+      new Vector3(0,    4,    0),
+      new Vector3(1.5,  3,   -9),
+      new Vector3(0,    1,  -18),
+    ], false, 'catmullrom', 0.5)
+    return new TubeGeometry(curve, 100, 0.05, 8, false)
+  }, [])
+
+  useEffect(() => {
+    return () => { tubeGeometry.dispose() }
+  }, [tubeGeometry])
+
+  return (
+    <mesh geometry={tubeGeometry}>
+      <meshBasicMaterial color="#c9a96e" wireframe />
+    </mesh>
+  )
 }
 
 export function SceneRoot() {
@@ -52,7 +80,12 @@ export function SceneRoot() {
         autoRaf: false in LenisProvider is the paired setting that makes this work.
       */}
       <LenisRAFDriver />
-      {/* Phase 2+ adds scene content here */}
+      <CameraRig />
+      {/* TODO Phase 3: remove DebugPath, axesHelper, gridHelper once camera path confirmed */}
+      <DebugPath />
+      <axesHelper args={[5]} />
+      <ambientLight intensity={0.5} />
+      <gridHelper args={[40, 20, '#1c2e1e', '#111811']} />
     </Canvas>
   )
 }
