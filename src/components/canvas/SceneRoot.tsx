@@ -6,6 +6,8 @@ import { useMemoryGuard } from '../../hooks/useMemoryGuard'
 import { CameraRig } from './CameraRig'
 import { SceneSections } from './SceneSection'
 import { SceneLighting } from './SceneLighting'
+import { HeroGeometry } from './HeroGeometry'
+import { HeroParticles } from './HeroParticles'
 
 // LenisRAFDriver — bridges the Lenis scroll engine with r3f's requestAnimationFrame loop.
 // Must render inside <Canvas> because useFrame is only available to Canvas descendants.
@@ -66,6 +68,8 @@ export function SceneRoot() {
       <CameraRig />
       <SceneLighting />
       <SceneSections />
+      <HeroGeometry />
+      <HeroParticles />
       <MemoryGuard />
     </Canvas>
   )
